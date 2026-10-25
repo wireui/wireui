@@ -21,11 +21,12 @@ jobs:
       matrix:
         php: [8.3, 8.4, 8.5, 8.6]
         laravel: [12.*, 13.*]
+        livewire: [3.*, 4.*]
         exclude:
           - php: 8.6
             laravel: 12.*
 
-    name: PHP:${{ matrix.php }} / Laravel:${{ matrix.laravel }}
+    name: PHP:${{ matrix.php }} / Laravel:${{ matrix.laravel }} / Livewire:${{ matrix.livewire }}
 
     steps:
       - name: Checkout
@@ -49,6 +50,7 @@ jobs:
       - name: Install Composer dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
+          composer require "livewire/livewire:${{ matrix.livewire }}" --dev --no-interaction --no-update
           composer update --no-interaction --no-suggest
 
       - name: Check Composer configuration
