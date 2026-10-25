@@ -22,13 +22,13 @@
         "wireui/heroicons": "^2.8"
     },
     "require-dev": {
-        "orchestra/testbench": "^10.0",
-        "orchestra/testbench-dusk": "^10.0",
-        "pestphp/pest": "^4.0",
-        "pestphp/pest-plugin-livewire": "^4.0",
-        "pestphp/pest-plugin-laravel": "^4.0",
+        "orchestra/testbench": "^10.0|^11.0",
+        "orchestra/testbench-dusk": "^10.0|^11.0",
+        "pestphp/pest": "^4.0|^5.0",
+        "pestphp/pest-plugin-livewire": "^4.0|^5.0",
+        "pestphp/pest-plugin-laravel": "^4.0|^5.0",
         "laravel/pint": "^1.19",
-        "livewire/livewire": "^3.6"
+        "livewire/livewire": "^3.6|^4.0"
     },
     "autoload": {
         "psr-4": {
