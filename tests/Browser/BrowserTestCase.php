@@ -104,6 +104,8 @@ class BrowserTestCase extends TestCase
 
             $config->set('view.paths', [__DIR__.'/views', resource_path('views')]);
 
+            $config->set('livewire.component_layout', 'components.layouts.app');
+
             $config->set('app.key', 'base64:Hupx3yAySikrM2/edkZQNQHslgDWYfiBfCuSThJ5SK8=');
 
             $config->set('database.default', 'testbench');
