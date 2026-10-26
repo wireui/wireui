@@ -8,9 +8,10 @@
     "scripts": {
         "test": "jest",
         "lint": "eslint .",
-        "dev": "mix watch",
-        "watch": "mix watch",
-        "build": "mix --production",
+        "dev": "yarn build:js --watch",
+        "watch": "yarn dev",
+        "build": "tsc --noEmit && yarn build:js --minify",
+        "build:js": "esbuild ts/index.ts --bundle --resolve-extensions=.ts,.js --outfile=dist/wireui.js",
         "build:css": "npx @tailwindcss/cli -i ./ts/global.css -o ./dist/wireui.css --minify"
     },
     "dependencies": {
@@ -31,22 +32,16 @@
         "@types/jest": "^30.0.0",
         "@typescript-eslint/eslint-plugin": "^8.46.2",
         "@typescript-eslint/parser": "^8.46.2",
+        "esbuild": "^0.28.2",
         "eslint": "^9.38.0",
         "eslint-plugin-import": "^2.31.0",
         "jest": "^30.2.0",
         "jest-environment-jsdom": "^30.2.0",
         "jest-extended": "^7.0.0",
-        "laravel-mix": "^6.0.49",
         "tailwindcss": "^4.1.16",
         "ts-jest": "^29.4.5",
-        "ts-loader": "^9.5.2",
         "ts-node": "^10.9.2",
         "typescript": "^5.9.3"
-    },
-    "resolutions": {
-        "@types/minimatch": "^5.1.2",
-        "webpack": "~5.106.2",
-        "webpackbar": "^7.0.0"
     },
     "packageManager": "yarn@1.22.21+sha1.1959a18351b811cdeedbd484a8f86c3cc3bbaf72"
 }

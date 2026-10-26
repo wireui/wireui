@@ -68,25 +68,35 @@ test('it should match rendered scripts link', function () {
 
     $hooksScript = $bladeDirectives->hooksScript();
 
-    $manifest = json_decode(file_get_contents(dirname(__DIR__, 3).'/dist/mix-manifest.json'), true);
-
-    $version = str($manifest['/wireui.js'])->after('?id=');
-
-    $wireuiScript = "<script src=\"/wireui/assets/scripts?id={$version}\" defer ></script>";
+    $version = $bladeDirectives->getManifestVersion('wireui.js');
 
     $scripts = $bladeDirectives->scripts($absolute = false);
 
+    expect($version)->toBe(hash_file('xxh128', dirname(__DIR__, 3).'/dist/wireui.js'));
+
     expect($scripts)->toContain($hooksScript);
 
-    expect($scripts)->toContain($wireuiScript);
+    expect($scripts)->toContain("<script src=\"/wireui/assets/scripts?id={$version}\" defer ></script>");
 });
 
-test('it should render the styles link without a version when the manifest has no entry', function () {
+test('it should not version a missing asset', function () {
+    $route = '/wireui/assets/missing';
+
+    $version = (new BladeDirectives)->getManifestVersion('missing.js', $route);
+
+    expect($version)->toBeNull();
+
+    expect($route)->toBe('/wireui/assets/missing');
+});
+
+test('it should match rendered styles link', function () {
     $bladeDirectives = new BladeDirectives;
 
     $expected = '<link href="/wireui/assets/styles" rel="stylesheet" type="text/css">';
 
-    expect($bladeDirectives->getManifestVersion('wireui.css'))->toBeNull();
+    if ($version = $bladeDirectives->getManifestVersion('wireui.css')) {
+        $expected = str_replace('assets/styles', "assets/styles?id={$version}", $expected);
+    }
 
     expect($bladeDirectives->styles($absolute = false))->toBe($expected);
 });

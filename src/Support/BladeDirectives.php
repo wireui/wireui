@@ -59,21 +59,13 @@ class BladeDirectives
 
     public function getManifestVersion(string $file, ?string &$route = null): ?string
     {
-        $manifestPath = dirname(__DIR__, 2).'/dist/mix-manifest.json';
+        $path = dirname(__DIR__, 2)."/dist/{$file}";
 
-        if (! file_exists($manifestPath)) {
+        if (! file_exists($path)) {
             return null;
         }
 
-        $manifest = json_decode(file_get_contents($manifestPath), $assoc = true);
-
-        $version = $manifest["/{$file}"] ?? null;
-
-        if (! $version) {
-            return null;
-        }
-
-        $version = last(explode('=', $version));
+        $version = hash_file('xxh128', $path);
 
         $route = $route ? "{$route}?id={$version}" : $route;
 
