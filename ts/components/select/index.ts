@@ -7,7 +7,7 @@ import baseTemplate from './templates/baseTemplate'
 import dataGet from '@/utils/dataGet'
 import { notify } from '@/notifications'
 import { watchProps } from '@/alpine/magic/props'
-import { jsonParse } from '@/utils/helpers'
+import { escapeHtml, jsonParse } from '@/utils/helpers'
 import { positioning } from '@/components/modules/positioning'
 
 export default (initOptions: InitOptions): Select => ({
@@ -547,7 +547,7 @@ export default (initOptions: InitOptions): Select => ({
       return this.config.template.renderSelected(this.selected)
     }
 
-    return this.selected.label ?? ''
+    return escapeHtml(this.selected.label)
   },
   getPlaceholder () {
     if (this.config.multiselect && this.selectedOptions.length > 0) return ''

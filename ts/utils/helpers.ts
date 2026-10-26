@@ -23,3 +23,15 @@ export const jsonParse = (value?: string | null, fallback: any = null): any => {
     return fallback
   }
 }
+
+const htmlEntities: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  '\'': '&#039;'
+}
+
+export const escapeHtml = (value: unknown): string => {
+  return String(value ?? '').replace(/[&<>"']/g, character => htmlEntities[character])
+}
