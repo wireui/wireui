@@ -1,7 +1,7 @@
 import { watchProps } from '@/alpine/magic/props'
 import { notify } from '@/notifications'
 import dataGet from '@/utils/dataGet'
-import { jsonParse } from '@/utils/helpers'
+import { escapeHtml, jsonParse } from '@/utils/helpers'
 import { stringify } from 'qs'
 import { templates } from './templates'
 import baseTemplate from './templates/baseTemplate'
@@ -645,7 +645,7 @@ export default class Select extends AlpineComponent {
       return this.config.template.renderSelected(this.selected)
     }
 
-    return this.selected.label ?? ''
+    return escapeHtml(this.selected.label)
   }
 
   getPlaceholder (): string {

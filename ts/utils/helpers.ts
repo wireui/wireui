@@ -45,3 +45,15 @@ export const isEmpty = (value: any): value is null => {
 export const isNotEmpty = (value: any): boolean => {
   return !isEmpty(value)
 }
+
+const htmlEntities: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#039;',
+}
+
+export const escapeHtml = (value: unknown): string => {
+  return String(value ?? '').replace(/[&<>"']/g, character => htmlEntities[character])
+}
