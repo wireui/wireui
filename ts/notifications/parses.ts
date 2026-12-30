@@ -89,10 +89,12 @@ export const parseNotification: ParseNotification = (options, componentId?): Not
   const { onClose, onDismiss, onTimeout } = parseEvents(options, componentId)
 
   // WHY: escaped here and not in the view because apps that published the view keep its x-html
+  const parseText = options.html === true ? (text?: string) => text : escapeHtml
+
   return {
     ...notification,
-    title: escapeHtml(options.title),
-    description: escapeHtml(options.description),
+    title: parseText(options.title),
+    description: parseText(options.description),
     onClose,
     onDismiss,
     onTimeout

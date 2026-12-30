@@ -303,6 +303,16 @@ class IndexTest extends BrowserTestCase
             ->assertScript('window.injected === undefined');
     }
 
+    public function test_it_should_render_trusted_html_when_the_html_option_is_true(): void
+    {
+        $this->browser()
+            ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                window.$wireui.notify({ title: '<b>Bold title</b>', html: true })
+            JS))
+            ->waitForText('Bold title')
+            ->assertDontSee('<b>Bold title</b>');
+    }
+
     public function test_it_should_show_simple_notification_from_js_call(): void
     {
         $this->browser()
