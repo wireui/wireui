@@ -109,11 +109,11 @@ export default (options: InitOptions): DialogComponent => ({
     }
 
     if (options.title) {
-      this.$refs.title.innerHTML = options.title
+      this.$refs.title.textContent = options.title
     }
 
     if (options.description) {
-      this.$refs.description.innerHTML = options.description
+      this.$refs.description.textContent = options.description
     }
 
     this.$nextTick(() => this.open())
