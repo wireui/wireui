@@ -4,6 +4,7 @@ namespace WireUi\Support;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Js;
 use Illuminate\Support\Str;
 use Illuminate\View\ComponentAttributeBag;
 use Illuminate\View\ComponentSlot;
@@ -53,7 +54,8 @@ class WireUiSupport
                 $value instanceof WireDirective => $this->entangle($value),
                 is_array($value) => $this->jsonParse($value),
                 is_object($value) => $this->jsonParse($value),
-                is_string($value) => "'".str_replace("'", "\'", $value)."'",
+                // WHY: Blade already escaped the strings that came from component attributes
+                is_string($value) => Js::from(htmlspecialchars_decode($value))->toHtml(),
                 default => json_encode($value),
             };
         };

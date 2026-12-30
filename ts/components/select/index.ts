@@ -1,7 +1,7 @@
 import { watchProps } from '@/alpine/magic/props'
 import { notify } from '@/notifications'
 import dataGet from '@/utils/dataGet'
-import { jsonParse } from '@/utils/helpers'
+import { escapeHtml, jsonParse } from '@/utils/helpers'
 import { stringify } from 'qs'
 import { templates } from './templates'
 import baseTemplate from './templates/baseTemplate'
@@ -315,7 +315,9 @@ export default class Select extends AlpineComponent {
   }
 
   syncJsonOptions (): void {
-    this.setOptions(window.Alpine.evaluate(this, this.$refs.json.innerText))
+    const options: Options = window.Alpine.evaluate(this, this.$refs.json.innerText)
+
+    this.setOptions(options.map(option => ({ ...option, html: undefined })))
 
     this.syncSelectedValues()
   }
@@ -447,6 +449,7 @@ export default class Select extends AlpineComponent {
       value: dataGet(rawOption, this.config.optionValue),
       description: dataGet(rawOption, 'description'),
       template: rawOption.template,
+      html: undefined,
       disabled: rawOption.disabled,
       readonly: rawOption.readonly || rawOption.disabled,
     }
@@ -645,7 +648,7 @@ export default class Select extends AlpineComponent {
       return this.config.template.renderSelected(this.selected)
     }
 
-    return this.selected.label ?? ''
+    return escapeHtml(this.selected.label)
   }
 
   getPlaceholder (): string {

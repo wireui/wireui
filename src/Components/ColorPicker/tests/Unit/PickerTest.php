@@ -2,6 +2,7 @@
 
 namespace WireUi\Components\ColorPicker\tests\Unit;
 
+use Illuminate\Support\Facades\Blade;
 use WireUi\Components\ColorPicker\Picker;
 
 beforeEach(function () {
@@ -141,7 +142,8 @@ test('it handles mixed types in colors array correctly', function () {
 test('it should pass custom colors to js component data', function () {
     $colors = [['name' => 'FFF', 'value' => '#FFF']];
 
-    expect('<x-color-picker :colors="$colors" />')
-        ->render(compact('colors'))
+    $html = Blade::render('<x-color-picker :colors="$colors" />', compact('colors'));
+
+    expect(html_entity_decode($html))
         ->toContain("colors:JSON.parse(atob('W3sibmFtZSI6IkZGRiIsInZhbHVlIjoiI0ZGRiJ9XQ=='))");
 });

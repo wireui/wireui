@@ -2,6 +2,7 @@
 
 namespace WireUi\Traits\Components;
 
+use Illuminate\View\Compilers\BladeCompiler;
 use WireUi\Attributes\Mount;
 
 trait InteractsWithForm
@@ -23,13 +24,20 @@ trait InteractsWithForm
     {
         $value = $this->attributes->get('value');
 
-        return $name ? old($name, $value) : $value;
+        $old = $name ? old($name, $value) : $value;
+
+        return $old === $value ? $value : BladeCompiler::sanitizeComponentAttribute($old);
     }
 
     private function mergeAttributes(array &$data): void
     {
         collect($this->formAttributes())->each(function (string $attribute) use (&$data) {
             $value = $this->attributes->get($attribute);
+
+            // WHY: the attribute bag holds escaped text, and the views escape this variable again
+            if ($attribute === 'value' && is_string($value)) {
+                $value = htmlspecialchars_decode($value);
+            }
 
             $this->{$attribute} = $value;
 
