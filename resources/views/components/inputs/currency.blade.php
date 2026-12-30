@@ -2,8 +2,8 @@
     isBlur: @boolean($attributes->wire('model')->hasModifier('blur')),
     model:  @entangleable($attributes->wire('model')),
     emitFormatted: @boolean($emitFormatted),
-    thousands: '{{ $thousands }}',
-    decimal:   '{{ $decimal }}',
+    thousands: @toJs($thousands),
+    decimal:   @toJs($decimal),
     precision:  {{ $precision }},
 })" {{ $attributes->only('wire:key')->class('w-full') }}>
     <x-dynamic-component

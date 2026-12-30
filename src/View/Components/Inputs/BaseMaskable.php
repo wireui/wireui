@@ -3,7 +3,7 @@
 namespace WireUi\View\Components\Inputs;
 
 use Exception;
-use Illuminate\Support\Str;
+use Illuminate\Support\{Js, Str};
 use WireUi\View\Components\Input;
 
 abstract class BaseMaskable extends Input
@@ -48,7 +48,7 @@ abstract class BaseMaskable extends Input
             return $mask;
         }
 
-        return "'{$mask}'";
+        return Js::from($mask)->toHtml();
     }
 
     protected function getInputMask(): string

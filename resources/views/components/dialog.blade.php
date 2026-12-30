@@ -1,5 +1,5 @@
 <div class="fixed inset-0 flex items-end overflow-y-auto sm:pt-16 justify-center {{ $align }} {{ $zIndex }}"
-    x-data="wireui_dialog({ id: '{{ $dialog }}' })"
+    x-data="wireui_dialog({ id: @toJs($dialog) })"
     x-show="show"
     x-on:wireui:{{ $dialog }}.window="showDialog($event.detail)"
     x-on:wireui:confirm-{{ $dialog }}.window="confirmDialog($event.detail)"
