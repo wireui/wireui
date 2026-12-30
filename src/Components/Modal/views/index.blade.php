@@ -1,7 +1,7 @@
 @php($name = $name ?? $attributes->wire('model')->value())
 
 <div x-data="wireui_modal({
-        show: @json($show),
+        show: @js($show),
         @if ($attributes->wire('model')->value())
             model: @entangle($attributes->wire('model'))
         @endif
