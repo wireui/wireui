@@ -5,6 +5,7 @@ import { Icon } from './icons'
 export interface Options {
   title?: string
   description?: string
+  html?: boolean
   icon?: Icon | string
   iconColor?: string
   img?: string

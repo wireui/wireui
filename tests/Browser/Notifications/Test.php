@@ -17,6 +17,7 @@ class Test extends BrowserTestCase
                 ->press('Confirm Directive')
                 ->waitForTextIn('@value', 'Accepted')
                 ->click('@button.test.directive')
+                ->waitForText('Cancel Directive')
                 ->press('Cancel Directive')
                 ->waitForTextIn('@value', 'Rejected');
         });
@@ -104,6 +105,17 @@ class Test extends BrowserTestCase
                 ->waitForText('<img src=y onerror="window.injected = true">')
                 ->pause(500)
                 ->assertScript('window.injected === undefined');
+        });
+    }
+    public function test_it_should_render_trusted_html_when_the_html_option_is_true()
+    {
+        $this->browse(function (Browser $browser) {
+            $this->visit($browser, Component::class)
+                ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                    window.$wireui.notify({ title: '<b>Bold title</b>', html: true })
+                JS))
+                ->waitForText('Bold title')
+                ->assertDontSee('<b>Bold title</b>');
         });
     }
     public function test_it_should_show_simple_notification_from_js_call()
