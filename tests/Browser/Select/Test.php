@@ -16,6 +16,19 @@ class Test extends BrowserTestCase
                 ->waitUsing(7, 100, fn () => $browser->assertSee('Select any value'));
         });
     }
+    public function test_it_should_render_option_labels_and_descriptions_as_text()
+    {
+        $this->browse(function (Browser $browser) {
+            $this->visit($browser, OptionEscapingComponent::class)
+                ->waitUsing(7, 100, fn () => $browser->assertSee('<img src=x onerror="window.injected = true">'))
+                ->openSelect('model')
+                ->pause(500)
+                ->waitUsing(7, 100, fn () => $browser->assertSeeIn('[name="wireui.select.options.model"] > ul', 'Safe Option'))
+                ->waitUsing(7, 100, fn () => $browser->assertSeeIn('[name="wireui.select.options.model"] > ul', '<img src=y onerror="window.injected = true">'))
+                ->pause(500)
+                ->assertScript('window.injected === undefined');
+        });
+    }
     public function test_it_should_select_one_option_from_simples_options_list()
     {
         $this->browse(function (Browser $browser) {

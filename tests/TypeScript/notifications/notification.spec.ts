@@ -103,4 +103,41 @@ describe('Testing notifications', () => {
     expect(accepted).toBeTrue()
     expect(rejected).toBeTrue()
   })
+
+  it.each([
+    ['notification', parseNotification],
+    ['confirm notification', parseConfirmation]
+  ])('should escape the title and description of a %s', (_, parse) => {
+    const notification = parse({
+      title: '<img src=x onerror=alert(1)>',
+      description: '<b>Tom & Jerry</b>'
+    })
+
+    expect(notification.title).toBe('&lt;img src=x onerror=alert(1)&gt;')
+    expect(notification.description).toBe('&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;')
+  })
+
+  it('should keep the markup when the html option is true', () => {
+    const notification = parseNotification({
+      title: '<b>Saved</b>',
+      description: 'Line one<br>Line two',
+      html: true
+    })
+
+    expect(notification.title).toBe('<b>Saved</b>')
+    expect(notification.description).toBe('Line one<br>Line two')
+  })
+
+  it('should escape the markup when the html option is not a boolean', () => {
+    const notification = parseNotification({ title: '<b>Saved</b>', html: 'true' as any })
+
+    expect(notification.title).toBe('&lt;b&gt;Saved&lt;/b&gt;')
+  })
+
+  it('should keep the missing title and description empty', () => {
+    const notification = parseNotification({ icon: 'success' })
+
+    expect(notification.title).toBe('')
+    expect(notification.description).toBe('')
+  })
 })

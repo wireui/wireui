@@ -22,7 +22,7 @@
 
     @if (app()->runningUnitTests())
         <div dusk="select.{{ $name }}">
-            {!! json_encode($optionsToArray()) !!}
+            {{ json_encode($optionsToArray()) }}
         </div>
     @endif
 

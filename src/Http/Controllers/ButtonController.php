@@ -18,7 +18,7 @@ class ButtonController extends Controller
             />
         BLADE;
 
-        $attributes = new ComponentAttributeBag($request->validated());
+        $attributes = new ComponentAttributeBag($request->safe()->except(['variant', 'iconSize']));
 
         $html = Blade::render($blade, ['attributes' => $attributes]);
 

@@ -13,8 +13,7 @@
         :rounded="$squared || $fullscreen ? '' : $rounded"
         :card-classes="$fullscreen ? 'min-h-screen' : ''"
         :shadow="$shadow"
-        :padding="$padding"
-        :divider="$divider">
+        :padding="$padding">
         @if ($header)
             <x-slot name="header">
                 {{ $header }}

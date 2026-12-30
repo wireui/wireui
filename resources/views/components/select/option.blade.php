@@ -2,7 +2,7 @@
     <span name="wireui.select.option.data">@toJs($toArray())</span>
     @if (app()->runningUnitTests())
         <div dusk="select.option">
-            {!! json_encode($toArray()) !!}
+            {{ json_encode($toArray()) }}
         </div>
     @endif
 
