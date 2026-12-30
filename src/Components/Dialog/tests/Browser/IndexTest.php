@@ -103,6 +103,21 @@ class IndexTest extends BrowserTestCase
             ->waitForText($description)->assertSee($description);
     }
 
+    public function test_it_should_render_title_and_description_as_text(): void
+    {
+        $this->browser()
+            ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                window.$wireui.dialog({
+                    title: '<img src=x onerror="window.injected = true">',
+                    description: '<img src=y onerror="window.injected = true">',
+                })
+            JS))
+            ->waitForText('<img src=x onerror="window.injected = true">')
+            ->waitForText('<img src=y onerror="window.injected = true">')
+            ->pause(500)
+            ->assertScript('window.injected === undefined');
+    }
+
     public function test_it_should_close_when_timeout_is_end(): void
     {
         $title = 'Autoclosing...';

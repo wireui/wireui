@@ -288,6 +288,21 @@ class IndexTest extends BrowserTestCase
             });
     }
 
+    public function test_it_should_render_title_and_description_as_text(): void
+    {
+        $this->browser()
+            ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                window.$wireui.notify({
+                    title: '<img src=x onerror="window.injected = true">',
+                    description: '<img src=y onerror="window.injected = true">',
+                })
+            JS))
+            ->waitForText('<img src=x onerror="window.injected = true">')
+            ->waitForText('<img src=y onerror="window.injected = true">')
+            ->pause(500)
+            ->assertScript('window.injected === undefined');
+    }
+
     public function test_it_should_show_simple_notification_from_js_call(): void
     {
         $this->browser()
