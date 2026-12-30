@@ -12,7 +12,7 @@ class OptionEscapingComponent extends \Livewire\Component
             'value' => 1,
             'description' => '<img src=y onerror="window.injected = true">',
         ],
-        ['label' => 'Safe Option', 'value' => 2],
+        ['label' => 'Safe Option', 'value' => 2, 'html' => '<img src=z onerror="window.injected = true">'],
     ];
 
     public function render()

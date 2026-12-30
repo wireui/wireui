@@ -271,7 +271,9 @@ export default (initOptions: InitOptions): Select => ({
     }
   },
   syncJsonOptions () {
-    this.setOptions(window.Alpine.evaluate(this, this.$refs.json.innerText))
+    const options: Options = window.Alpine.evaluate(this, this.$refs.json.innerText)
+
+    this.setOptions(options.map(option => ({ ...option, html: undefined })))
 
     if (this.hasWireModel) {
       this.syncSelectedFromWireModel()
@@ -402,6 +404,7 @@ export default (initOptions: InitOptions): Select => ({
       value: dataGet(rawOption, this.config.optionValue),
       description: dataGet(rawOption, 'description'),
       template: rawOption.template,
+      html: undefined,
       disabled: rawOption.disabled,
       readonly: rawOption.readonly || rawOption.disabled
     }
