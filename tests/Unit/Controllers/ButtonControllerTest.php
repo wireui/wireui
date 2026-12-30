@@ -67,3 +67,13 @@ test('the button attributes validation', function (array $attributes, array $err
         ['flat' => 'The flat field must be true or false.'],
     ],
 ]);
+
+test('it should not print unsupported query parameters as markup', function (string $parameter) {
+    $this->get(route('wireui.render.button', [
+        'label'    => 'Click me',
+        $parameter => '"><img src=x onerror=alert(1)>',
+    ]))
+        ->assertOk()
+        ->assertSee('Click me')
+        ->assertDontSee('<img', escape: false);
+})->with(['variant', 'iconSize']);
