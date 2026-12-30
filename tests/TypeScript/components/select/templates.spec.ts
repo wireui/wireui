@@ -52,4 +52,16 @@ describe('Testing the select option templates', () => {
 
     expect(text).toBe(escapedPayload)
   })
+
+  it('should not render the html field of the application data', () => {
+    const component = new Select()
+    component.config.optionLabel = 'name'
+    component.config.optionValue = 'id'
+
+    const option = component.mapOption({ id: 1, name: 'Safe', html: payload })
+    component.selected = option
+
+    expect(component.renderOption(option)).not.toContain(payload)
+    expect(component.getSelectedDisplayText()).toBe('<span>Safe</span>')
+  })
 })

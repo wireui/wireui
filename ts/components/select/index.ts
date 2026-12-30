@@ -315,7 +315,9 @@ export default class Select extends AlpineComponent {
   }
 
   syncJsonOptions (): void {
-    this.setOptions(window.Alpine.evaluate(this, this.$refs.json.innerText))
+    const options: Options = window.Alpine.evaluate(this, this.$refs.json.innerText)
+
+    this.setOptions(options.map(option => ({ ...option, html: undefined })))
 
     this.syncSelectedValues()
   }
@@ -447,6 +449,7 @@ export default class Select extends AlpineComponent {
       value: dataGet(rawOption, this.config.optionValue),
       description: dataGet(rawOption, 'description'),
       template: rawOption.template,
+      html: undefined,
       disabled: rawOption.disabled,
       readonly: rawOption.readonly || rawOption.disabled,
     }
