@@ -50,3 +50,11 @@ test('it should show the mark as text', function () {
 
     expect($this->requiredMark($html))->toBe('&lt;img src=x&gt;');
 });
+
+test('it should use the mark of the config when the attribute has no value', function () {
+    expect($this->requiredMark(render('<x-input name="field" label="Label" required required-mark />')))->toBeNull();
+
+    config()->set('wireui.style.required-mark', '*');
+
+    expect($this->requiredMark(render('<x-input name="field" label="Label" required required-mark />')))->toBe('*');
+});
