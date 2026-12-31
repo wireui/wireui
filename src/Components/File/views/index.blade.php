@@ -57,6 +57,7 @@
         </div>
 
         <input {{ $input
+            ->except('disabled')
             ->merge(['disabled' => $disabled || $readonly])
             ->class('sr-only') }} type="file" x-ref="input" />
     </div>
@@ -106,7 +107,7 @@
                                     focus:outline-none focus:outline-hidden focus:ring-2 focus:ring-secondary-200
                                 "
                                 aria-label="{{ __('wireui::messages.labels.remove') }} {{ $file->getClientOriginalName() }}"
-                                x-on:click="remove('{{ $file->getFilename() }}')"
+                                x-on:click="remove(@js($file->getFilename()))"
                                 type="button"
                             >
                                 <x-dynamic-component

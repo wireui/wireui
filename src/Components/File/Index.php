@@ -5,7 +5,6 @@ namespace WireUi\Components\File;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Number;
 use InvalidArgumentException;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -43,6 +42,10 @@ class Index extends WireUiComponent
             ? trans('wireui::messages.file.choose_many')
             : trans('wireui::messages.file.choose');
 
+        if (is_string($this->text)) {
+            $this->text = htmlspecialchars_decode($this->text);
+        }
+
         $this->setVariables(['model']);
     }
 
@@ -51,6 +54,7 @@ class Index extends WireUiComponent
     {
         return collect(Arr::wrap(data_get($livewire, $this->model)))
             ->whereInstanceOf(TemporaryUploadedFile::class)
+            ->filter(fn (TemporaryUploadedFile $file): bool => $file->exists())
             ->values();
     }
 
@@ -61,7 +65,13 @@ class Index extends WireUiComponent
 
     public function fileSize(TemporaryUploadedFile $file): string
     {
-        return Number::fileSize($file->getSize(), maxPrecision: 1);
+        $units = ['B', 'KB', 'MB', 'GB'];
+
+        $bytes = $file->getSize();
+
+        $unit = min((int) log(max($bytes, 1), 1024), count($units) - 1);
+
+        return round($bytes / 1024 ** $unit, 1)." {$units[$unit]}";
     }
 
     protected function blade(): View

@@ -6,9 +6,11 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\ViewException;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use Livewire\WithFileUploads;
+use Mockery;
 use WireUi\Components\File\Index as File;
 
 beforeEach(function () {
@@ -79,6 +81,52 @@ test('it should show the file name as text', function () {
         ->set('avatar', UploadedFile::fake()->create('<img src=x>.pdf', 1))
         ->assertDontSeeHtml('<img src=x>');
 });
+
+test('it should disable the input of a blocked field', function (string $options, bool $isDisabled) {
+    preg_match('/<input[^>]*wire:model="photos"[^>]*>/s', ($this->uploadForm)($options)->html(), $input);
+
+    expect(str_contains($input[0], 'disabled="disabled"'))->toBe($isDisabled);
+})->with([
+    'enabled' => ['', false],
+    'disabled' => ['disabled', true],
+    'readonly' => ['readonly', true],
+]);
+
+test('it should ignore a file that no longer exists', function () {
+    $file = fn (bool $exists): TemporaryUploadedFile => Mockery::mock(TemporaryUploadedFile::class, ['exists' => $exists]);
+
+    $form = new class extends Component
+    {
+        public $photos = [];
+    };
+
+    $form->photos = [$file(false), $kept = $file(true)];
+
+    $component = new File;
+    $component->model = 'photos';
+
+    expect($component->uploads($form)->all())->toBe([$kept]);
+});
+
+test('it should show the size of a file', function (int $bytes, string $size) {
+    $file = Mockery::mock(TemporaryUploadedFile::class, ['getSize' => $bytes]);
+
+    expect((new File)->fileSize($file))->toBe($size);
+})->with([
+    [0, '0 B'],
+    [1023, '1023 B'],
+    [1024, '1 KB'],
+    [1536, '1.5 KB'],
+    [5 * 1024 ** 2, '5 MB'],
+    [3 * 1024 ** 4, '3072 GB'],
+]);
+
+test('it should show the text as it was written', function (string $attribute) {
+    ($this->uploadForm)($attribute)->assertSeeHtml('Don&#039;t send originals')->assertDontSeeHtml('&amp;#039;');
+})->with([
+    'bound' => [':text="\'Don\\\'t send originals\'"'],
+    'echoed' => ['text="{{ \'Don\\\'t send originals\' }}"'],
+]);
 
 test('it should not offer to remove files from a blocked field', function (string $attribute) {
     ($this->uploadForm)($attribute)
