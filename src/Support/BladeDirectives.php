@@ -67,7 +67,7 @@ class BladeDirectives
 
         $manifest = json_decode(file_get_contents($manifestPath), $assoc = true);
 
-        $version = data_get($manifest, $file);
+        $version = $manifest["/{$file}"] ?? null;
 
         if (! $version) {
             return null;
