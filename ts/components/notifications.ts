@@ -15,6 +15,8 @@ export default (): Notifications => ({
     if (notification) this.addNotification(notification)
     if (confirmation) this.addConfirmNotification(confirmation)
 
+    if (notification || confirmation) this.forgetSession()
+
     this.$nextTick(() => {
       window.Wireui.dispatchHook('notifications:load')
     })
@@ -47,6 +49,9 @@ export default (): Notifications => ({
         this.fillNotificationIcon(notification)
       })
     }
+  },
+  forgetSession () {
+    this.$root.setAttribute('x-props', `{timeout:${JSON.stringify(this.$props.timeout)}}`)
   },
   withTimeout (options) {
     const { timeout = 8500 } = this.$props

@@ -3,6 +3,8 @@
 namespace WireUi\Components\Button\tests\Unit;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Blade;
+use Tests\Unit\StrictIcon;
 use WireUi\Components\Button\Base;
 use WireUi\Components\Button\WireUi\IconSize;
 use WireUi\Components\Button\WireUi\Size\Base as SizeBase;
@@ -197,4 +199,12 @@ test('it should set the variant of the right icon', function () {
     $solid = str(render('<x-icon name="user" variant="solid" />'))->betweenFirst(' d="', '"')->toString();
 
     expect('<x-button right-icon="user" icon-variant="solid" />')->render()->toContain($solid);
+});
+
+test('it should not send an empty variant to a custom icon', function () {
+    Blade::component(StrictIcon::class, 'icon');
+
+    expect('<x-button icon="user" />')->render()->toContain('user regular');
+    expect('<x-button right-icon="check" />')->render()->toContain('check regular');
+    expect('<x-button icon="user" icon-variant="fill" />')->render()->toContain('user fill');
 });

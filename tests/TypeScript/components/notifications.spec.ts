@@ -6,6 +6,8 @@ const mountNotifications = (props: object = {}) => {
 
   window.Wireui = WireuiMock
   component.$props = props
+  component.$root = document.createElement('div')
+  component.$root.setAttribute('x-props', '{}')
   component.$nextTick = (callback: CallableFunction) => callback()
   component.fillNotificationIcon = jest.fn()
   component.init()
@@ -46,6 +48,12 @@ describe('Testing the notifications component', () => {
 
     expect(component.notifications.map(({ title }) => title)).toEqual(['&lt;b&gt;Saved&lt;/b&gt;', 'Sure?'])
     expect(component.notifications[1].accept.label).toBe('Yes')
+  })
+
+  it('should forget the notifications of the session after showing them', () => {
+    const component = mountNotifications({ timeout: 4000, notification: { options: { title: 'Saved' } } })
+
+    expect(component.$root.getAttribute('x-props')).toBe('{timeout:4000}')
   })
 
   it('should start empty without notifications in the session', () => {
