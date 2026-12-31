@@ -20,6 +20,7 @@ use WireUi\Components\Notifications;
 use WireUi\Components\Popover;
 use WireUi\Components\Select;
 use WireUi\Components\Switcher;
+use WireUi\Components\Tags;
 use WireUi\Components\TextField;
 use WireUi\Components\TimePicker;
 use WireUi\Components\Wrapper;
@@ -476,6 +477,10 @@ class WireUiConfig
             'select.user-option' => [
                 'class' => Select\UserOption::class,
                 'alias' => 'select.user-option',
+            ],
+            'tags' => [
+                'class' => Tags\Index::class,
+                'alias' => 'tags',
             ],
             'textarea' => [
                 'class' => TextField\Textarea::class,
