@@ -33,9 +33,11 @@ const flushWatchers = () => sleep(0)
 const mountPicker = async (options: Options = {}) => {
   const state = { model: options.model ?? null, writes: [] as any[] }
 
+  let syncFromServer: CallableFunction = jest.fn()
+
   window.Livewire = {
     find: () => ({
-      watch: jest.fn(),
+      watch: (_name: string, callback: CallableFunction) => (syncFromServer = callback),
       get: () => state.model,
       $set: (_name: string, value: any) => {
         state.model = value
@@ -93,6 +95,12 @@ const mountPicker = async (options: Options = {}) => {
   return {
     picker,
     state,
+    setFromServer: async (model: any) => {
+      state.model = model
+      syncFromServer(model)
+
+      await flushWatchers()
+    },
     pick: async (date: string) => {
       const day = new FluentDate(date)
 
@@ -120,6 +128,12 @@ describe('Testing the datetime picker component', () => {
       await pick('2025-08-10')
 
       expect(state.model).toEqual(['2025-08-10'])
+    })
+
+    it('should not write the dates back when it loads', async () => {
+      const { state } = await mountPicker({ model: ['2025-08-10', '2025-08-12'], multiple: true })
+
+      expect(state.writes).toEqual([])
     })
 
     it('should add and remove dates', async () => {
@@ -242,6 +256,27 @@ describe('Testing the datetime picker component', () => {
       const { picker } = await mountPicker({ range: true })
 
       expect(picker.selectedRawValue).toBe('')
+    })
+
+    it('should not write a complete range back when it loads', async () => {
+      const { state } = await mountPicker({ range: true, model: range })
+
+      expect(state.writes).toEqual([])
+    })
+
+    it.each([
+      [null, 0],
+      [{ start: null, end: null }, 0],
+      [{ start: '2025-09-20', end: null }, 0],
+      [{ start: '2025-09-20', end: '2025-09-22' }, 2]
+    ])('should follow the server to %j without writing it back', async (model, dates) => {
+      const { picker, state, setFromServer } = await mountPicker({ range: true, model: range })
+
+      await setFromServer(model)
+
+      expect(picker.selectedDates).toHaveLength(dates)
+      expect(state.model).toEqual(model)
+      expect(state.writes).toEqual([])
     })
 
     it('should clear both dates', async () => {
