@@ -12,6 +12,7 @@ use WireUi\Components\DatetimePicker;
 use WireUi\Components\Dialog;
 use WireUi\Components\Dropdown;
 use WireUi\Components\Errors;
+use WireUi\Components\File;
 use WireUi\Components\Icon;
 use WireUi\Components\Label;
 use WireUi\Components\Link;
@@ -409,6 +410,10 @@ class WireUiConfig
             'errors' => [
                 'class' => Errors\Multiple::class,
                 'alias' => 'errors',
+            ],
+            'file' => [
+                'class' => File\Index::class,
+                'alias' => 'file',
             ],
             'icon' => [
                 'class' => Icon\Index::class,

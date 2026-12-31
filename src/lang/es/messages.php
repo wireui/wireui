@@ -14,4 +14,8 @@ return [
     'errors' => [
         'title' => 'Se encontraron {errors} errores de validación',
     ],
+    'file' => [
+        'choose' => 'Elige un archivo o suéltalo aquí',
+        'choose_many' => 'Elige archivos o suéltalos aquí',
+    ],
 ];

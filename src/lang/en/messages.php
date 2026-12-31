@@ -22,4 +22,8 @@ return [
     'labels' => [
         'remove' => 'Remove',
     ],
+    'file' => [
+        'choose' => 'Choose a file or drop it here',
+        'choose_many' => 'Choose files or drop them here',
+    ],
 ];
