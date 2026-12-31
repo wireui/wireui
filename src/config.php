@@ -33,6 +33,7 @@ return [
         'shadow' => Packs\Shadow::BASE,
         'rounded' => Packs\Rounded::MD,
         'color' => Packs\Color::PRIMARY,
+        'required-mark' => null,
     ],
 
     /*

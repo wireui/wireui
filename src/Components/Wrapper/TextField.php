@@ -32,6 +32,7 @@ class TextField extends WireUiComponent
         'shadowless' => false,
         'description' => null,
         'invalidated' => null,
+        'required-mark' => null,
         'with-error-icon' => true,
         'with-validation-colors' => true,
     ];
