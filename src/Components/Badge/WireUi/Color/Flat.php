@@ -32,6 +32,7 @@ class Flat extends ComponentPack
             Color::STONE => 'text-stone-600 bg-stone-100 dark:text-stone-400 dark:bg-slate-700',
             Color::RED => 'text-red-600 bg-red-100 dark:bg-slate-700',
             Color::ORANGE => 'text-orange-600 bg-orange-100 dark:bg-slate-700',
+            Color::YELLOW => 'text-yellow-600 bg-yellow-100 dark:bg-slate-700',
             Color::AMBER => 'text-amber-600 bg-amber-100 dark:bg-slate-700',
             Color::LIME => 'text-lime-600 bg-lime-100 dark:bg-slate-700',
             Color::GREEN => 'text-green-600 bg-green-100 dark:bg-slate-700',

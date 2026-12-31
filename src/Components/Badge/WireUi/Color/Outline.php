@@ -32,6 +32,7 @@ class Outline extends ComponentPack
             Color::STONE => 'text-stone-500 border border-stone-500 dark:text-stone-400 dark:border-stone-400',
             Color::RED => 'text-red-500 border border-red-500',
             Color::ORANGE => 'text-orange-500 border border-orange-500',
+            Color::YELLOW => 'text-yellow-600 border border-yellow-600',
             Color::AMBER => 'text-amber-600 border border-amber-600',
             Color::LIME => 'text-lime-500 border border-lime-500 ring-lime-500',
             Color::GREEN => 'text-green-500 border border-green-500 ring-green-500',
