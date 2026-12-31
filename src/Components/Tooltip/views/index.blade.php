@@ -19,6 +19,7 @@
     <div
         x-ref="popover"
         role="tooltip"
+        wire:key="tooltip"
         x-cloak
         x-show="positionable.state"
         x-transition.opacity.duration.150ms

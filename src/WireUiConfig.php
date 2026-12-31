@@ -495,6 +495,7 @@ class WireUiConfig
             'tooltip' => [
                 'class' => Tooltip\Index::class,
                 'alias' => 'tooltip',
+                'keep-existing' => true,
             ],
             /**
              * Popovers

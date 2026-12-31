@@ -44,3 +44,7 @@ test('it should pass the position and the delay to the script', function (string
 test('it should add the custom classes to the tooltip', function () {
     expect('<x-tooltip text="Help" class="max-w-md" />')->render()->toMatch('/role="tooltip"[^>]*class="[^"]*max-w-md/s');
 });
+
+test('it should keep the same element when livewire renders again', function () {
+    expect('<x-tooltip text="Help" />')->render()->toMatch('/role="tooltip"[^>]*wire:key="tooltip"/s');
+});

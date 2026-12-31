@@ -3,6 +3,8 @@
 namespace WireUi\Support;
 
 use Illuminate\Support\Str;
+use Illuminate\View\Compilers\BladeCompiler;
+use Illuminate\View\Compilers\ComponentTagCompiler;
 
 class ComponentResolver
 {
@@ -27,6 +29,17 @@ class ComponentResolver
         return collect($components)->search(
             fn (array $component) => $component['alias'] === $this->removePrefix($name),
         );
+    }
+
+    public function existsInApplication(string $alias, BladeCompiler $blade): bool
+    {
+        $compiler = new ComponentTagCompiler(
+            $blade->getClassComponentAliases(),
+            $blade->getClassComponentNamespaces(),
+            $blade,
+        );
+
+        return rescue(fn (): bool => filled($compiler->componentClass($alias)), false, report: false);
     }
 
     public function addPrefix(string $name): string
