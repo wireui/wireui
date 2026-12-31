@@ -1,5 +1,6 @@
 <?php
 
+use WireUi\Components\Alert\WireUi\Color\Solid;
 use WireUi\Enum\Packs\Color;
 
 $colors = [
@@ -22,3 +23,17 @@ test('it should apply the global color to every component', function (string $co
         ->and(render('<x-button label="Button" />'))->toContain("{$color}-")
         ->and(render('<x-badge label="Badge" />'))->toContain("{$color}-");
 })->with($colors);
+
+test('it should keep the icons of the solid alerts', function (string $color, string $icon) {
+    expect((new Solid)->all()[$color]['icon'])->toBe($icon);
+})->with([
+    [Color::RED, 'x-circle'],
+    [Color::EMERALD, 'check-circle'],
+    [Color::BLUE, 'x-circle'],
+]);
+
+test('it should define each color once in every pack', function (string $file) {
+    preg_match_all('/Color::[A-Z]+(?= =>)/', file_get_contents($file), $colors);
+
+    expect($colors[0])->toBe(array_values(array_unique($colors[0])));
+})->with(fn () => glob(__DIR__.'/../../../src/Components/*/WireUi/{,*/}{Color,Solid,Flat,Outline,Light}.php', GLOB_BRACE));

@@ -99,12 +99,6 @@ class Solid extends ComponentPack
                 'text' => 'text-white dark:text-black',
                 'background' => 'bg-stone-600 dark:bg-stone-600',
             ],
-            Color::RED => [
-                'icon' => 'bell',
-                'iconColor' => 'text-white dark:text-black',
-                'text' => 'text-white dark:text-black',
-                'background' => 'bg-red-600 dark:bg-red-600',
-            ],
             Color::ORANGE => [
                 'icon' => 'bell',
                 'iconColor' => 'text-white dark:text-black',
@@ -135,12 +129,6 @@ class Solid extends ComponentPack
                 'text' => 'text-white dark:text-black',
                 'background' => 'bg-green-600 dark:bg-green-600',
             ],
-            Color::EMERALD => [
-                'icon' => 'bell',
-                'iconColor' => 'text-white dark:text-black',
-                'text' => 'text-white dark:text-black',
-                'background' => 'bg-emerald-600 dark:bg-emerald-600',
-            ],
             Color::TEAL => [
                 'icon' => 'bell',
                 'iconColor' => 'text-white dark:text-black',
@@ -158,12 +146,6 @@ class Solid extends ComponentPack
                 'iconColor' => 'text-white dark:text-black',
                 'text' => 'text-white dark:text-black',
                 'background' => 'bg-sky-600 dark:bg-sky-600',
-            ],
-            Color::BLUE => [
-                'icon' => 'bell',
-                'iconColor' => 'text-white dark:text-black',
-                'text' => 'text-white dark:text-black',
-                'background' => 'bg-blue-600 dark:bg-blue-600',
             ],
             Color::INDIGO => [
                 'icon' => 'bell',
