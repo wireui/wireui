@@ -10,7 +10,7 @@
     @if ($icon)
         <x-dynamic-component
             :component="WireUi::component('icon')"
-            :name="$icon"
+            :name="WireUi::icon($icon)"
             class="w-5 h-5 me-2"
         />
     @endif

@@ -114,7 +114,7 @@
                                 <x-dynamic-component
                                         :component="WireUi::component('icon')"
                                         class="w-5 h-5"
-                                        name="x-mark"
+                                        :name="WireUi::icon('x-mark')"
                                 />
                             </button>
                         </div>

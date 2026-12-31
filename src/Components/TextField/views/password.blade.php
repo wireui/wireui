@@ -28,14 +28,14 @@
             <x-dynamic-component
                 x-show="!status"
                 :component="WireUi::component('icon')"
-                name="eye-slash"
+                :name="WireUi::icon('eye-slash')"
                 class="w-5 h-5"
             />
 
             <x-dynamic-component
                 x-show="status"
                 :component="WireUi::component('icon')"
-                name="eye"
+                :name="WireUi::icon('eye')"
                 class="w-5 h-5"
                 x-cloak
             />

@@ -33,7 +33,7 @@
         <x-dynamic-component
             :component="WireUi::component('icon')"
             class="w-6 h-6 text-secondary-400 invalidated:text-negative-500"
-            name="arrow-up-tray"
+            :name="WireUi::icon('arrow-up-tray')"
         />
 
         <span class="text-secondary-500 dark:text-secondary-400 invalidated:text-negative-600">
@@ -90,7 +90,7 @@
                             <x-dynamic-component
                                 :component="WireUi::component('icon')"
                                 class="w-10 h-10 p-2 rounded-sm shrink-0 text-secondary-400 bg-secondary-100 dark:bg-secondary-700"
-                                name="document"
+                                :name="WireUi::icon('document')"
                             />
                         @endif
 
@@ -112,7 +112,7 @@
                                 <x-dynamic-component
                                     :component="WireUi::component('icon')"
                                     class="w-4 h-4"
-                                    name="x-mark"
+                                    :name="WireUi::icon('x-mark')"
                                 />
                             </button>
                         @endif

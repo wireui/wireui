@@ -87,7 +87,7 @@
                 @if ($icon)
                     <x-dynamic-component
                         :component="WireUi::component('icon')"
-                        :name="$icon"
+                        :name="WireUi::icon($icon)"
                         class="w-4.5 h-4.5 text-current"
                     />
                 @elseif($prefix)
@@ -120,7 +120,7 @@
                 @if ($rightIcon)
                     <x-dynamic-component
                         :component="WireUi::component('icon')"
-                        :name="$rightIcon"
+                        :name="WireUi::icon($rightIcon)"
                         class="w-4.5 h-4.5"
                     />
                 @elseif($suffix)
@@ -128,7 +128,7 @@
                 @elseif($withErrorIcon)
                     <x-dynamic-component
                         :component="WireUi::component('icon')"
-                        name="exclamation-circle"
+                        :name="WireUi::icon('exclamation-circle')"
                         class="hidden invalidated:block w-4.5 h-4.5"
                     />
                 @endif

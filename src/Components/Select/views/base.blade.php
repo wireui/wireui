@@ -111,7 +111,7 @@
                                 <x-dynamic-component
                                     :component="WireUi::component('icon')"
                                     class="w-3 h-3"
-                                    name="x-mark"
+                                    :name="WireUi::icon('x-mark')"
                                 />
                             </button>
                         </span>
@@ -137,7 +137,7 @@
                         'w-4 h-4 text-secondary-400 hover:text-negative-400',
                         'invalidated:text-negative-400 dark:invalidated:text-negative-600',
                     ])
-                    name="x-mark"
+                    :name="WireUi::icon('x-mark')"
                 />
             </button>
         @endif
@@ -149,7 +149,7 @@
                     'w-5 h-5 text-secondary-400',
                     'invalidated:text-negative-400 dark:invalidated:text-negative-600',
                 ])
-                :name="$rightIcon"
+                :name="WireUi::icon($rightIcon)"
             />
         </button>
     </x-slot>

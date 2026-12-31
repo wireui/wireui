@@ -8,7 +8,7 @@
     @if ($icon)
         <x-dynamic-component
             :component="WireUi::component('icon')"
-            :name="$icon"
+            :name="WireUi::icon($icon)"
             @class([$iconSizeClasses, 'shrink-0'])
         />
     @elseif (isset($prepend))
@@ -22,7 +22,7 @@
     @if ($rightIcon)
         <x-dynamic-component
             :component="WireUi::component('icon')"
-            :name="$rightIcon"
+            :name="WireUi::icon($rightIcon)"
             @class([$iconSizeClasses, 'shrink-0'])
         />
     @elseif (isset($append))

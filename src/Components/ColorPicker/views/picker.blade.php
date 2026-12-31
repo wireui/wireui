@@ -44,7 +44,7 @@
         >
             <x-dynamic-component
                 :component="WireUi::component('icon')"
-                :name="$rightIcon"
+                :name="WireUi::icon($rightIcon)"
                 @class([
                     'w-4 h-4 group-focus:text-primary-700 text-gray-400 dark:text-gray-600',
                     'dark:group-hover:text-gray-500 dark:group-focus:text-primary-500',

@@ -158,6 +158,7 @@ class WireUiConfig
     public static function icon(array $options = []): array
     {
         return self::mix([
+            'aliases' => [],
             'variant' => Packs\Icon::OUTLINE,
         ], $options);
     }

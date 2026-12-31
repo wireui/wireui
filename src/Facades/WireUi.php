@@ -14,6 +14,7 @@ use WireUi\Support\WireUiSupport;
  * @method static ComponentResolver components()
  * @method static BladeDirectives directives()
  * @method static string component(string $name)
+ * @method static string icon(string $name)
  * @method static ComponentAttributeBag extractAttributes(mixed $property)
  * @method static ?HtmlString text(mixed $value)
  * @method static string alpine(string $component, array $data = [])

@@ -115,7 +115,7 @@
                 <x-dynamic-component
                     :component="WireUi::component('icon')"
                     class="w-4 h-4 text-gray-400 transition-colors duration-150 ease-in-out cursor-pointer hover:text-negative-500 invalidated:text-negative-600"
-                    name="x-mark"
+                    :name="WireUi::icon('x-mark')"
                     x-show="entangleable.isNotEmpty()"
                     x-on:click.stop.prevent="clear"
                     x-cloak
@@ -134,7 +134,7 @@
             >
                 <x-dynamic-component
                     :component="WireUi::component('icon')"
-                    :name="$rightIcon"
+                    :name="WireUi::icon($rightIcon)"
                     @class([
                         'w-4 h-4 group-focus:text-primary-700 text-gray-400 dark:text-gray-600',
                         'dark:group-hover:text-gray-500 dark:group-focus:text-primary-500',
@@ -185,7 +185,7 @@
                                 :component="WireUi::component('icon')"
                                 class="transition-all duration-200 ease-in-out size-3"
                                 x-bind:class="{ 'rotate-180': tab === 'years-picker' }"
-                                name="chevron-down"
+                                :name="WireUi::icon('chevron-down')"
                                 gray flat
                             />
                         </button>
@@ -201,7 +201,7 @@
                                 :component="WireUi::component('icon')"
                                 class="transition-all duration-200 ease-in-out size-3"
                                 x-bind:class="{ 'rotate-180': tab === 'months-picker' }"
-                                name="chevron-down"
+                                :name="WireUi::icon('chevron-down')"
                                 gray flat
                             />
                         </button>

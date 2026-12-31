@@ -42,7 +42,7 @@
                 'invalidated:text-negative-500',
             ])
             x-cloak
-            name="x-mark"
+            :name="WireUi::icon('x-mark')"
             x-show="input"
             x-on:click="clear"
         />
@@ -64,7 +64,7 @@
         >
             <x-dynamic-component
                 :component="WireUi::component('icon')"
-                :name="$rightIcon"
+                :name="WireUi::icon($rightIcon)"
                 @class([
                     'w-4 h-4 group-focus:text-primary-700 text-gray-400 dark:text-gray-600',
                     'dark:group-hover:text-gray-500 dark:group-focus:text-primary-500',
