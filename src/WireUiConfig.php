@@ -415,6 +415,7 @@ class WireUiConfig
             'file' => [
                 'class' => File\Index::class,
                 'alias' => 'file',
+                'keep-existing' => true,
             ],
             'icon' => [
                 'class' => Icon\Index::class,
