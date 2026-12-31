@@ -37,6 +37,7 @@ test('it should have array properties', function () {
         'hide-empty-message' => false,
         'option-description' => null,
         'without-items-count' => true,
+        'search-placeholder' => null,
         'min-items-for-search' => 11,
     ]);
 });
@@ -122,3 +123,12 @@ test('it should set random rounded in component', function () {
         ->render(compact('rounded'))
         ->toContain(data_get($class, 'input'));
 });
+
+test('it should set the search placeholder', function (string $attribute, string $expected) {
+    expect("<x-select name=\"model\" {$attribute} />")
+        ->render()
+        ->toContain("placeholder=\"{$expected}\"");
+})->with([
+    'default' => ['', 'Search here'],
+    'custom' => ['search-placeholder="Search ingredients"', 'Search ingredients'],
+]);

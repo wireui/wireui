@@ -1,7 +1,7 @@
 import { watchProps } from '@/alpine/magic/props'
 import { notify } from '@/notifications'
 import dataGet from '@/utils/dataGet'
-import { escapeHtml, jsonParse } from '@/utils/helpers'
+import { escapeHtml, isSameValue, jsonParse } from '@/utils/helpers'
 import { stringify } from 'qs'
 import { templates } from './templates'
 import baseTemplate from './templates/baseTemplate'
@@ -154,21 +154,27 @@ export default class Select extends AlpineComponent {
       this.$refs.container.dispatchEvent(new Event(state ? 'open' : 'close'))
     })
 
-    this.$watch('search', (search: string) => {
+    this.$watch('search', () => {
       this.$refs.optionsContainer?.scroll({ top: 0, left: 0, behavior: 'smooth' })
 
       if (this.asyncData.api) {
         return this.fetchOptions()
       }
 
-      this.displayOptions = this.searchOptions(search.toLocaleLowerCase())
-
-      this.$nextTick(() => this.initRenderObserver())
+      this.refreshDisplayOptions()
     })
 
-    this.$watch('options', (options: Options) => {
-      this.displayOptions = options
-    })
+    this.$watch('options', () => this.refreshDisplayOptions())
+  }
+
+  private refreshDisplayOptions (): void {
+    const isFilteredByServer = Boolean(this.asyncData.api)
+
+    this.displayOptions = this.search && !isFilteredByServer
+      ? this.searchOptions(this.search)
+      : this.options
+
+    this.$nextTick(() => this.initRenderObserver())
   }
 
   initDeferredWatchers (): void {
@@ -222,7 +228,9 @@ export default class Select extends AlpineComponent {
     }
 
     this.$watch('selected', (option?: Option, oldOption?: Option) => {
-      this.entangleable.set(option?.value ?? null)
+      if (this.mustSyncEntangleableValue()) {
+        this.entangleable.set(option?.value ?? null)
+      }
 
       if (oldOption?.value !== option?.value) {
         this.syncSelectedOptions()
@@ -234,7 +242,7 @@ export default class Select extends AlpineComponent {
         return (this.selected = undefined)
       }
 
-      const selected = this.options.find(option => option.value === value)
+      const selected = this.options.find(option => isSameValue(option.value, value))
 
       if (value && selected) {
         this.selected = selected
@@ -426,7 +434,9 @@ export default class Select extends AlpineComponent {
 
     fetch(this.makeRequest({ selected }))
       .then(response => response.json())
-      .then(rawOptions => {
+      .then(json => {
+        const rawOptions = Array.isArray(json) ? json : dataGet(json, this.asyncData.optionsPath)
+
         this.selected = undefined
         this.selectedOptions = []
 
@@ -479,7 +489,7 @@ export default class Select extends AlpineComponent {
     }
 
     options.forEach(option => {
-      const index = this.options.findIndex(({ value }) => value === option.value)
+      const index = this.options.findIndex(({ value }) => isSameValue(value, option.value))
 
       if (this.options[index]) {
         this.options[index].isSelected = true
@@ -502,8 +512,7 @@ export default class Select extends AlpineComponent {
         return
       }
 
-      // eslint-disable-next-line eqeqeq
-      this.selected = this.options.find(option => option.value == inputValue)
+      this.selected = this.options.find(option => isSameValue(option.value, inputValue))
 
       if (this.selected) {
         this.selected.isSelected = true
@@ -514,8 +523,7 @@ export default class Select extends AlpineComponent {
 
     try {
       this.selectedOptions = jsonParse(inputValue, []).map((value: any) => {
-        // eslint-disable-next-line eqeqeq
-        const selected = this.options.find(option => option.value == value)
+        const selected = this.options.find(option => isSameValue(option.value, value))
 
         if (selected) {
           selected.isSelected = true
@@ -542,11 +550,11 @@ export default class Select extends AlpineComponent {
       }
 
       return (this.selectedOptions = selected?.flatMap((value: any) => {
-        const original = this.selectedOptions.find(option => option.value === value)
+        const original = this.selectedOptions.find(option => isSameValue(option.value, value))
 
         if (original) return original
 
-        const option = this.options.find(option => option.value === value)
+        const option = this.options.find(option => isSameValue(option.value, value))
 
         if (!option) return []
 
@@ -556,8 +564,10 @@ export default class Select extends AlpineComponent {
       }))
     }
 
-    if (this.selected?.value !== this.entangleable.get()) {
-      this.selected = this.options.find(option => option.value === this.entangleable.get())
+    const value = this.entangleable.get()
+
+    if (!isSameValue(this.selected?.value, value)) {
+      this.selected = this.options.find(option => isSameValue(option.value, value))
 
       if (this.selected) {
         this.selected.isSelected = true
@@ -570,7 +580,7 @@ export default class Select extends AlpineComponent {
       return this.entangleable.get()?.toString() !== this.selectedOptions.map(option => option.value).toString()
     }
 
-    return this.entangleable.get()?.toString() !== this.selected?.value?.toString()
+    return !isSameValue(this.entangleable.get(), this.selected?.value)
   }
 
   private normalizeText (str: string) {
@@ -659,17 +669,17 @@ export default class Select extends AlpineComponent {
 
   isSelected (option: Option): boolean {
     if (this.config.multiselect) {
-      return this.selectedOptions.some(({ value }) => value === option.value)
+      return this.selectedOptions.some(({ value }) => isSameValue(value, option.value))
     }
 
-    return option.value === this.selected?.value
+    return isSameValue(option.value, this.selected?.value)
   }
 
   select (option: Option): void {
     if (this.config.readonly || option.disabled || option.readonly) return
 
     if (this.config.multiselect) {
-      const exists = this.selectedOptions.some(({ value }) => value === option.value)
+      const exists = this.selectedOptions.some(({ value }) => isSameValue(value, option.value))
 
       if (exists) return this.unSelect(option)
 
@@ -682,13 +692,13 @@ export default class Select extends AlpineComponent {
       return
     }
 
-    if (!this.config.clearable && this.selected?.value === option.value) {
+    if (!this.config.clearable && this.isSelected(option)) {
       return this.positionable.close()
     }
 
     this.positionable.close()
 
-    this.selected = option.value === this.selected?.value
+    this.selected = this.isSelected(option)
       ? undefined
       : option
 
@@ -702,7 +712,7 @@ export default class Select extends AlpineComponent {
   unSelect (option: Option): void {
     if (this.config.readonly || !this.config.clearable) return
 
-    const index = this.selectedOptions.findIndex(({ value }) => value === option.value)
+    const index = this.selectedOptions.findIndex(({ value }) => isSameValue(value, option.value))
 
     this.selectedOptions.splice(index, 1)
 

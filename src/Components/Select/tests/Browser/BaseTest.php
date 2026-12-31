@@ -48,6 +48,98 @@ class BaseTest extends BrowserTestCase
             ->waitTo(fn (Browser $browser) => $browser->assertSee('Select any value'));
     }
 
+    public function test_it_should_show_the_selected_option_when_the_types_differ(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            public $model = 2;
+
+            public function render(): string
+            {
+                return <<<'BLADE'
+                <div>
+                    <x-badge dusk="model" :label="json_encode($model)" />
+
+                    <x-select wire:model.live="model" label="Slot Select">
+                        <x-select.option label="First Option" value="1" />
+                        <x-select.option label="Second Option" value="2" />
+                    </x-select>
+                </div>
+                BLADE;
+            }
+        })
+            ->waitTo(fn (Browser $browser) => $browser->assertSeeIn('label[data-name="form.wrapper.container"]', 'Second Option'))
+            ->assertSeeIn('@model', '2');
+    }
+
+    public function test_it_should_keep_the_search_after_selecting_an_option(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            public $model = [];
+
+            public function render(): string
+            {
+                return <<<'BLADE'
+                <div>
+                    <x-badge dusk="model" :label="json_encode($model)" />
+
+                    <x-select wire:model.live="model" multiselect :options="range(1, 200)" />
+                </div>
+                BLADE;
+            }
+        })
+            ->toggleSelect()
+            ->type('input[x-ref="search"]', '15')
+            ->waitTo(fn (Browser $browser) => $browser->assertScript(
+                'document.querySelectorAll(\'ul[x-ref="listing"] > li\').length', 12,
+            ))
+            ->waitForSelectOption('115')
+            ->wireUiSelectValue('model', 1)
+            ->waitForTextIn('@model', '[115]')
+            ->assertScript('document.querySelectorAll(\'ul[x-ref="listing"] > li\').length', 12)
+            ->assertSeeIn('div[name="wireui.select.options.model"] > ul', '150');
+    }
+
+    public function test_it_should_open_below_the_field_after_a_validation_error(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            #[Validate('required', message: 'Select any value')]
+            public $model = null;
+
+            public $options = ['A', 'B', 'C'];
+
+            public function save(): void
+            {
+                $this->validate();
+            }
+
+            public function render(): string
+            {
+                return <<<'BLADE'
+                <div style="padding: 200px">
+                    <x-button dusk="validate" wire:click="save" label="Validate" />
+
+                    <x-select wire:model.live="model" label="Single Select" :options="$options" />
+                </div>
+                BLADE;
+            }
+        })
+            ->click('@validate')
+            ->waitTo(fn (Browser $browser) => $browser->assertSee('Select any value'))
+            ->toggleSelect()
+            ->waitForSelectOption('A')
+            ->waitTo(fn (Browser $browser) => $browser->assertScript(<<<'JS'
+                (() => {
+                    const field = document.querySelector('[form-wrapper="model"] label[data-name="form.wrapper.container"]').getBoundingClientRect()
+                    const popover = document.querySelector('[form-wrapper="model"] [x-ref="popover"]').getBoundingClientRect()
+
+                    return Math.abs(popover.left - field.left) <= 1 && popover.top >= field.bottom && popover.top <= field.bottom + 8
+                })()
+            JS));
+    }
+
     public function test_it_should_render_option_labels_and_descriptions_as_text(): void
     {
         Livewire::visit(new class extends Component
