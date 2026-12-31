@@ -18,7 +18,7 @@ class BladeDirectives
         });
 
         Blade::directive('wireUiStyles', static function (): string {
-            return WireUiDirectives::styles();
+            return '{!! WireUi::directives()->styles() !!}';
         });
 
         Blade::directive('attributes', static function (string $attributes): string {

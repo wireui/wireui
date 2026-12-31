@@ -3,7 +3,6 @@
 namespace WireUi\View;
 
 use Illuminate\View\Compilers\ComponentTagCompiler;
-use WireUi\Facades\WireUiDirectives;
 
 class WireUiTagCompiler extends ComponentTagCompiler
 {
@@ -20,11 +19,11 @@ class WireUiTagCompiler extends ComponentTagCompiler
             $element = '<script>throw new Error("Wrong <wireui:scripts /> usage. It should be <wireui:scripts />")</script>';
 
             if ($matches[1] === 'scripts') {
-                $element = WireUiDirectives::scripts();
+                $element = '{!! WireUi::directives()->scripts() !!}';
             }
 
             if ($matches[1] === 'styles') {
-                $element = WireUiDirectives::styles();
+                $element = '{!! WireUi::directives()->styles() !!}';
             }
 
             return $element;
