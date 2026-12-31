@@ -29,7 +29,7 @@
                     :attributes="WireUi::extractAttributes($label)"
                     :for="$id"
                 >
-                    {{ $label }}
+                    {{ WireUi::text($label) }}
                 </x-dynamic-component>
             @endif
 
@@ -39,7 +39,7 @@
                     :attributes="WireUi::extractAttributes($corner)"
                     :for="$id"
                 >
-                    {{ $corner }}
+                    {{ WireUi::text($corner) }}
                 </x-dynamic-component>
             @endif
         </div>
@@ -63,8 +63,8 @@
                 '!bg-gray-100 bg-gray-100!' => $disabled && !$invalidated,
 
                 ($padding ?? '') => $padding,
-                'pl-3'   => !$padding && !isset($prepend),
-                'pr-3'   => !$padding && !isset($append),
+                'ps-3'   => !$padding && !isset($prepend),
+                'pe-3'   => !$padding && !isset($append),
                 'py-2'   => !$padding && !isset($prepend) && !isset($append),
                 'h-10'   => isset($prepend) || isset($append),
 
@@ -91,14 +91,14 @@
                         class="w-4.5 h-4.5 text-current"
                     />
                 @elseif($prefix)
-                    {{ $prefix }}
+                    {{ WireUi::text($prefix) }}
                 @endif
             </div>
         @elseif (isset($prepend))
             <div name="form.wrapper.container.prepend"
                 {{ $prepend->attributes->class([
                     'group/prepend wrapper-prepend-slot',
-                    'flex h-full py-0.5 pl-0.5',
+                    'flex h-full py-0.5 ps-0.5',
                 ]) }}
             >
                 {{ $prepend }}
@@ -124,7 +124,7 @@
                         class="w-4.5 h-4.5"
                     />
                 @elseif($suffix)
-                    {{ $suffix }}
+                    {{ WireUi::text($suffix) }}
                 @elseif($withErrorIcon)
                     <x-dynamic-component
                         :component="WireUi::component('icon')"
@@ -138,7 +138,7 @@
                 name="form.wrapper.container.append"
                 {{ $append->attributes->class([
                     'group/append shrink-0 wrapper-append-slot',
-                    'flex h-full py-0.5 pr-0.5',
+                    'flex h-full py-0.5 pe-0.5',
                 ]) }}
             >
                 {{ $append }}
@@ -153,7 +153,7 @@
             class="mt-2"
             name="form.wrapper.description"
         >
-            {{ $description }}
+            {{ WireUi::text($description) }}
         </x-dynamic-component>
     @elseif (!$errorless && $invalidated)
         <x-dynamic-component

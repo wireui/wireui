@@ -2,7 +2,7 @@
     <x-dynamic-component
         :component="WireUi::component('alert')"
         :attributes="$attributes->merge([
-            'title' => $title,
+            'title' => WireUi::text($title),
             'color' => 'negative',
         ])"
     >

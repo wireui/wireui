@@ -17,7 +17,7 @@
         </div>
     @endif
 
-    {{ $label ?? $slot }}
+    {{ WireUi::text($label ?? $slot) }}
 
     @if ($rightIcon)
         <x-dynamic-component

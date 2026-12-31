@@ -101,4 +101,11 @@ trait Interacts
 
         return $property->getValue($object);
     }
+
+    public function fieldTag(string $html, string $element): string
+    {
+        preg_match_all("/<{$element}\b[^>]*>/s", $html, $tags);
+
+        return collect($tags[0])->first(fn (string $tag): bool => ! str_contains($tag, 'type="hidden"'));
+    }
 }

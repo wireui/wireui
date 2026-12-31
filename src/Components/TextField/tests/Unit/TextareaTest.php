@@ -82,3 +82,19 @@ test('it should set random rounded in component', function () {
         ->render(compact('rounded'))
         ->toContain(data_get($class, 'input'));
 });
+
+test('it should allow scrolling and resizing a readonly textarea', function () {
+    $html = render('<x-textarea name="notes" readonly />');
+
+    expect($this->fieldTag($html, 'textarea'))->toContain('pointer-events-auto select-text');
+});
+
+test('it should not override the pointer events of other textareas', function (string $attributes) {
+    $html = render("<x-textarea name=\"notes\" {$attributes} />");
+
+    expect($html)->not->toContain('pointer-events-auto');
+})->with([
+    'editable' => [''],
+    'disabled' => ['disabled'],
+    'disabled and readonly' => ['disabled readonly'],
+]);

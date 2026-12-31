@@ -11,9 +11,9 @@
         <x-dynamic-component
             :component="WireUi::component('icon')"
             :name="$icon"
-            class="w-5 h-5 mr-2"
+            class="w-5 h-5 me-2"
         />
     @endif
 
-    {{ $label ?? $slot }}
+    {{ WireUi::text($label ?? $slot) }}
 </a>

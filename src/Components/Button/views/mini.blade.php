@@ -16,7 +16,7 @@
                 @class([$iconSizeClasses, 'shrink-0'])
             />
         @else
-            {{ $label ?? $slot }}
+            {{ WireUi::text($label ?? $slot) }}
         @endif
     </div>
 

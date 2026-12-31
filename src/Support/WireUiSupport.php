@@ -4,6 +4,7 @@ namespace WireUi\Support;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Js;
 use Illuminate\Support\Str;
 use Illuminate\View\ComponentAttributeBag;
@@ -34,6 +35,11 @@ class WireUiSupport
         return $property instanceof ComponentSlot ? $property->attributes : new ComponentAttributeBag;
     }
 
+    public function text(mixed $value): ?HtmlString
+    {
+        return is_null($value) ? null : new HtmlString(e($value, doubleEncode: false));
+    }
+
     public function alpine(string $component, array $data = []): string
     {
         $expressions = $this->toJs($data);
@@ -53,6 +59,7 @@ class WireUiSupport
             return match (true) {
                 $value instanceof WireDirective => $this->entangle($value),
                 is_array($value) => $this->jsonParse($value),
+                $value instanceof HtmlString => Js::from(htmlspecialchars_decode($value->toHtml()))->toHtml(),
                 is_object($value) => $this->jsonParse($value),
                 // WHY: Blade already escaped the strings that came from component attributes
                 is_string($value) => Js::from(htmlspecialchars_decode($value))->toHtml(),

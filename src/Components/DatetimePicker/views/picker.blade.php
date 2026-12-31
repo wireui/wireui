@@ -150,7 +150,7 @@
             :component="WireUi::component('popover')"
             :margin="(bool) $label"
             class="overflow-hidden sm:w-72"
-            root-class="justify-end !sm:w-72 sm:w-72! ml-auto sm:w-full"
+            root-class="justify-end !sm:w-72 sm:w-72! ms-auto sm:w-full"
             x-ref="optionsContainer"
             tabindex="-1"
             x-on:keydown.tab.prevent="$event.shiftKey || focusable.next()?.focus()"
@@ -210,7 +210,7 @@
                     <div class="flex items-center">
                         <x-dynamic-component
                             :component="WireUi::component('mini-button')"
-                            class="shrink-0"
+                            class="shrink-0 rtl:rotate-180"
                             x-on:click="previous"
                             icon="chevron-left"
                             gray flat rounded="lg"
@@ -227,7 +227,7 @@
 
                         <x-dynamic-component
                             :component="WireUi::component('mini-button')"
-                            class="shrink-0"
+                            class="shrink-0 rtl:rotate-180"
                             x-on:click="next"
                             icon="chevron-right"
                             gray flat rounded="lg"
