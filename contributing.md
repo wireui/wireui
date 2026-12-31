@@ -39,7 +39,7 @@ This document provides guidelines and steps for contributing to WireUI.
     2.1 **Watch and build assets:**
 
     ```shell
-    yarn build
+    yarn watch
     ```
 
 3. **Running Tests:**

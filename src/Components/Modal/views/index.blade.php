@@ -1,4 +1,4 @@
-@php($name = $name ?? $attributes->wire('model')->value())
+@php($name ??= (string) $attributes->wire('model')->value())
 
 <div x-data="wireui_modal({
         show: @js($show),

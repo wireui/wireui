@@ -25,6 +25,8 @@ class TestCase extends TestbenchTestCase
         });
 
         parent::setUp();
+
+        $this->withoutDeprecationHandling();
     }
 
     protected function defineWebRoutes($router)

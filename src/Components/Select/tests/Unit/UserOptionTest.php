@@ -36,7 +36,7 @@ test('it should have properties in component', function () {
 
 test('it should render option with label, value and description', function () {
     $this->setAttributes($this->component, [
-        'src' => $src = fake()->imageUrl(),
+        'src' => $src = fake()->url(),
         'label' => $label = fake()->word(),
         'value' => $value = fake()->randomNumber(5),
         'description' => $description = fake()->sentence(),
