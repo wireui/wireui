@@ -15,7 +15,7 @@
     ]) }}>
         @if ($options->isNotEmpty())
             @if ($placeholder)
-                <option value="">{{ $placeholder }}</option>
+                <option value="">{{ WireUi::text($placeholder) }}</option>
             @endif
 
             @forelse ($options as $key => $option)

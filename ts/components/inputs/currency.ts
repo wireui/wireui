@@ -32,8 +32,10 @@ export default class Currency extends AlpineComponent {
 
   init () {
     this.entangleable.watch(value => {
+      if (value === this.value) return
+
       this.input = this.$props.emitFormatted
-        ? String(value)
+        ? value?.toString() ?? null
         : this.mask(value)
     })
 

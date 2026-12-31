@@ -11,7 +11,7 @@
             data_get($iconSizeClasses, 'label', 'text-base'),
             'font-medium text-white dark:text-gray-200',
         ]) }}>
-            {{ $label }}
+            {{ WireUi::text($label) }}
         </span>
     @elseif ($src)
         <img

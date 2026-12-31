@@ -55,7 +55,7 @@
 
     @if ($label)
         <x-slot:label class="cursor-pointer select-none" x-on:click="toggle">
-            {{ $label }}
+            {{ WireUi::text($label) }}
         </x-slot:label>
     @endif
 

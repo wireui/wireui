@@ -18,7 +18,7 @@
                 'font-medium text-base whitespace-normal',
                 data_get($colorClasses, 'text', ''),
             ]) }}>
-                {{ $title }}
+                {{ WireUi::text($title) }}
             </div>
 
             @isset($action)

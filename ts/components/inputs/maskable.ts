@@ -36,7 +36,7 @@ export default class Maskable extends AlpineComponent {
 
     this.entangleable.watch(value => {
       this.input = this.$props.emitFormatted
-        ? String(value)
+        ? value?.toString() ?? null
         : this.masker.apply(value).value
     })
 

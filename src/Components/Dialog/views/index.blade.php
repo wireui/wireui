@@ -84,13 +84,13 @@
                     <h3 class="text-lg font-medium leading-6 text-center text-secondary-900 dark:text-secondary-400"
                         :class="{ 'sm:text-left': style === 'inline' }"
                         @unless($title) x-ref="title" @endunless>
-                        {{ $title }}
+                        {{ WireUi::text($title) }}
                     </h3>
 
                     <p class="mt-2 text-sm text-center text-secondary-500"
                         :class="{ 'sm:text-left': style === 'inline' }"
                         @unless($description) x-ref="description" @endunless>
-                        {{ $description }}
+                        {{ WireUi::text($description) }}
                     </p>
 
                     {{ $slot }}

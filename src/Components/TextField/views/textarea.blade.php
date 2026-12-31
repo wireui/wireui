@@ -24,6 +24,7 @@
                 'placeholder:text-gray-400 dark:placeholder:text-gray-500',
                 'invalidated:text-negative-800 invalidated:dark:text-negative-600',
                 'invalidated:placeholder-negative-400 invalidated:dark:placeholder-negative-600/70',
+                'pointer-events-auto select-text' => $readonly && !$disabled,
                 'w-full' => $cols === 'auto'
             ]) }}
     >{{ $slot }}</textarea>

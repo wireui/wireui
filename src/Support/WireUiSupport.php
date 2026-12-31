@@ -4,6 +4,7 @@ namespace WireUi\Support;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Js;
 use Illuminate\Support\Str;
 use Illuminate\View\ComponentAttributeBag;
@@ -32,6 +33,11 @@ class WireUiSupport
     public function extractAttributes(mixed $property): ComponentAttributeBag
     {
         return $property instanceof ComponentSlot ? $property->attributes : new ComponentAttributeBag;
+    }
+
+    public function text(mixed $value): ?HtmlString
+    {
+        return is_null($value) ? null : new HtmlString(e($value, doubleEncode: false));
     }
 
     public function alpine(string $component, array $data = []): string
