@@ -55,7 +55,7 @@
                 x-show="dialog && dialog.progressbar && dialog.timeout">
             </div>
 
-            <div x-show="dialog && dialog.closeButton" class="absolute right-2 top-2">
+            <div x-show="dialog && dialog.closeButton" class="absolute end-2 top-2">
                 <button class="{{ $dialog }}-button-close cursor-pointer focus:outline-none focus:outline-hidden p-1 focus:ring-2 focus:ring-secondary-200 rounded-full text-secondary-300"
                     x-on:click="close"
                     type="button">
@@ -82,13 +82,13 @@
 
                 <div class="w-full pb-6" :class="{ 'sm:mt-5': style === 'center' }">
                     <h3 class="text-lg font-medium leading-6 text-center text-secondary-900 dark:text-secondary-400"
-                        :class="{ 'sm:text-left': style === 'inline' }"
+                        :class="{ 'sm:text-start': style === 'inline' }"
                         @unless($title) x-ref="title" wire:ignore @endunless>
                         {{ WireUi::text($title) }}
                     </h3>
 
                     <p class="mt-2 text-sm text-center text-secondary-500"
-                        :class="{ 'sm:text-left': style === 'inline' }"
+                        :class="{ 'sm:text-start': style === 'inline' }"
                         @unless($description) x-ref="description" wire:ignore @endunless>
                         {{ WireUi::text($description) }}
                     </p>
