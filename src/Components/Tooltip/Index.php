@@ -7,12 +7,10 @@ use WireUi\View\WireUiComponent;
 
 class Index extends WireUiComponent
 {
-    public string $positionClasses = '';
-
     protected array $props = [
+        'delay' => 0,
         'text' => null,
         'position' => 'top',
-        'timeout' => 0,
     ];
 
     protected function blade(): View

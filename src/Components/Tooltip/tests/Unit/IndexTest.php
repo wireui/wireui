@@ -13,45 +13,34 @@ test('it should have properties in component', function () {
 
     expect($this->component)->toHaveProperties([
         'text',
+        'delay',
         'position',
-        'timeout',
     ]);
+
+    expect($this->component->position)->toBe('top');
+    expect($this->component->delay)->toBe(0);
 });
 
-test('it should set text to component', function () {
-    $text = 'Tooltip text';
-
-    $this->setAttributes($this->component, [
-        'text' => $text,
-    ]);
-
-    $this->runWireUiComponent($this->component);
-
-    expect($this->component->text)->toBe($text);
-    expect('<x-tooltip :$text />')->render(compact('text'))->toContain($text);
+test('it should show the text and the trigger', function () {
+    expect('<x-tooltip :$text><button>Save</button></x-tooltip>')
+        ->render(['text' => "Aujourd'hui <b>"])
+        ->toContain('role="tooltip"')
+        ->toContain('Aujourd&#039;hui &lt;b&gt;')
+        ->toContain('<button>Save</button>');
 });
 
-test('it should set position to component', function () {
-    $position = 'top';
-
-    $this->setAttributes($this->component, [
-        'position' => $position,
-    ]);
-
-    $this->runWireUiComponent($this->component);
-
-    expect($this->component->position)->toBe($position);
+test('it should accept markup in the text slot', function () {
+    expect('<x-tooltip><x-slot:text><b>Help</b></x-slot:text> Trigger</x-tooltip>')
+        ->render()
+        ->toContain('<b>Help</b>');
 });
 
-test('it should set timeout to component', function () {
-    $timeout = 500;
+test('it should pass the position and the delay to the script', function (string $position) {
+    expect('<x-tooltip text="Help" :$position delay="500" />')
+        ->render(compact('position'))
+        ->toContain("x-props=\"{position:&#039;{$position}&#039;,delay:500,}\"");
+})->with(['top', 'bottom', 'left', 'right', 'top-start', 'bottom-end']);
 
-    $this->setAttributes($this->component, [
-        'timeout' => $timeout,
-    ]);
-
-    $this->runWireUiComponent($this->component);
-
-    expect($this->component->timeout)->toBe($timeout);
-    expect('<x-tooltip :$timeout />')->render(compact('timeout'))->toContain("tooltipTimeout: $timeout");
+test('it should add the custom classes to the tooltip', function () {
+    expect('<x-tooltip text="Help" class="max-w-md" />')->render()->toMatch('/role="tooltip"[^>]*class="[^"]*max-w-md/s');
 });

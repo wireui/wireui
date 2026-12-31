@@ -1,39 +1,33 @@
 <div
-    class="relative inline-block cursor-default"
-    x-data="{
-        show: false,
-        tooltipTimeout: {{ $timeout ?? 0 }},
-        showTooltip() {
-            if (this.tooltipTimeout > 0) {
-                setTimeout(() => this.show = true, this.tooltipTimeout)
-            } else {
-                this.show = true
-            }
-        },
-        hideTooltip() {
-            this.show = false
-        }
-    }"
+    class="relative inline-block"
+    x-data="wireui_tooltip"
+    x-props="{{ WireUi::toJs([
+        'position' => $position,
+        'delay'    => (int) $delay,
+    ]) }}"
+    x-on:mouseenter="open"
+    x-on:mouseleave="close"
+    x-on:focusin="open"
+    x-on:focusout="close"
+    x-on:keydown.escape.window="close"
+    {{ $attributes->only('wire:key') }}
 >
-    <div
-        {{ $attributes->class([
-            'absolute z-50 px-3 py-1 text-sm text-white bg-black rounded shadow-lg whitespace-nowrap',
-            'top-full left-1/2 -translate-x-1/2 mt-2' => $position === 'bottom',
-            'right-full top-1/2 -translate-y-1/2 mr-2' => $position === 'left',
-            'left-full top-1/2 -translate-y-1/2 ml-2' => $position === 'right',
-            'bottom-full left-1/2 -translate-x-1/2 mb-2' => $position === 'top',
-        ]) }}
-        x-show="show"
-        x-cloak
-        x-transition
-    >
-        {{ $text }}
+    <div x-ref="triggerContainer">
+        {{ $slot }}
     </div>
 
     <div
-        @mouseover="showTooltip()"
-        @mouseover.away="hideTooltip()"
+        x-ref="popover"
+        role="tooltip"
+        x-cloak
+        x-show="positionable.state"
+        x-transition.opacity.duration.150ms
+        style="display: none;"
+        {{ $attributes->except('wire:key')->class([
+            'absolute z-50 w-max max-w-xs px-2.5 py-1.5 rounded-md shadow-lg',
+            'text-xs font-medium text-white bg-secondary-800 dark:bg-secondary-600',
+        ]) }}
     >
-        {{ $slot }}
+        {{ WireUi::text($text) }}
     </div>
 </div>
