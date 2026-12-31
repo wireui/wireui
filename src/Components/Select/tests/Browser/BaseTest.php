@@ -84,7 +84,7 @@ class BaseTest extends BrowserTestCase
                 <div>
                     <x-badge dusk="model" :label="json_encode($model)" />
 
-                    <x-select wire:model.live="model" multiselect :options="range(1, 200)" />
+                    <x-select wire:model.live="model" multiselect placeholder="Select numbers" :options="range(1, 200)" />
                 </div>
                 BLADE;
             }
@@ -121,7 +121,7 @@ class BaseTest extends BrowserTestCase
                 <div style="padding: 200px">
                     <x-button dusk="validate" wire:click="save" label="Validate" />
 
-                    <x-select wire:model.live="model" label="Single Select" :options="$options" />
+                    <x-select wire:model.live="model" label="Single Select" placeholder="Select a letter" :options="$options" />
                 </div>
                 BLADE;
             }
