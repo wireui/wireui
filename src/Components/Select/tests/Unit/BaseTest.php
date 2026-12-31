@@ -132,3 +132,12 @@ test('it should set the search placeholder', function (string $attribute, string
     'default' => ['', 'Search here'],
     'custom' => ['search-placeholder="Search ingredients"', 'Search ingredients'],
 ]);
+
+test('it should show the search placeholder as it was written', function (string $attribute) {
+    expect("<x-select name=\"model\" {$attribute} />")
+        ->render(['text' => "Type d'ingrédient"])
+        ->toContain('placeholder="Type d&#039;ingrédient"');
+})->with([
+    'bound' => [':search-placeholder="$text"'],
+    'echoed' => ['search-placeholder="{{ $text }}"'],
+]);

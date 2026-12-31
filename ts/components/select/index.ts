@@ -244,9 +244,9 @@ export default class Select extends AlpineComponent {
 
       const selected = this.options.find(option => isSameValue(option.value, value))
 
-      if (value && selected) {
+      if (selected) {
         this.selected = selected
-      } else if (value && !selected && this.asyncData.api) {
+      } else if (this.asyncData.api) {
         this.fetchSelected()
       }
     })

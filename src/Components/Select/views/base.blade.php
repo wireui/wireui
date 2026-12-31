@@ -178,7 +178,7 @@
                     x-model.debounce.500ms="search"
                     shadowless
                     right-icon="magnifying-glass"
-                    :placeholder="$searchPlaceholder ?? trans('wireui::messages.search_here')"
+                    :placeholder="htmlspecialchars_decode($searchPlaceholder ?? trans('wireui::messages.search_here'))"
                     type="search"
                 />
             </div>

@@ -135,10 +135,39 @@ describe('Testing the select component', () => {
       expect(select.selectedOptions.map(option => option.label)).toEqual(['Option 2'])
     })
 
-    it('should not confuse an empty model with zero', () => {
-      const { select } = mountSelect({ model: '', options: makeOptions([0, 1]) })
+    it('should show the option zero when the server changes the model to it', () => {
+      const { select, setFromServer } = mountSelect({ model: 1, options: makeOptions([0, 1]) })
+
+      setFromServer(0)
+
+      expect(select.selected?.label).toBe('Option 0')
+    })
+
+    it('should show nothing when the server empties the model', () => {
+      const { select, setFromServer } = mountSelect({ model: 1, options: makeOptions([0, 1]) })
+
+      setFromServer('')
 
       expect(select.selected).toBeUndefined()
+    })
+
+    describe('with an option for the null value', () => {
+      const options = [{ value: null, label: 'All' }, { value: 1, label: 'Active' }]
+
+      it('should show it when the model is null', () => {
+        const { select } = mountSelect({ options })
+
+        expect(select.selected?.label).toBe('All')
+      })
+
+      it('should select it when nothing is selected', () => {
+        const { select } = mountSelect({ options })
+
+        select.selected = undefined
+        select.select(select.options[0])
+
+        expect(select.selected).toMatchObject({ label: 'All' })
+      })
     })
 
     it('should write the picked value', () => {

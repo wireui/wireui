@@ -46,8 +46,12 @@ export const isNotEmpty = (value: any): boolean => {
   return !isEmpty(value)
 }
 
+const isNotNil = (value: any): boolean => value !== null && value !== undefined
+
 export const isSameValue = (first: any, second: any): boolean => {
-  return first?.toString() === second?.toString()
+  if (first === second) return true
+
+  return isNotNil(first) && isNotNil(second) && first.toString() === second.toString()
 }
 
 const htmlEntities: Record<string, string> = {
