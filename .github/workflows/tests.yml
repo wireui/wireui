@@ -25,6 +25,8 @@ jobs:
         exclude:
           - php: 8.6
             laravel: 12.*
+          - php: 8.6
+            livewire: 3.*
 
     name: PHP:${{ matrix.php }} / Laravel:${{ matrix.laravel }} / Livewire:${{ matrix.livewire }}
 
