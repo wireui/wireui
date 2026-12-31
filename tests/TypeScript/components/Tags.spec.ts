@@ -8,7 +8,7 @@ const noModifiers = {
   throttle: { exists: false, delay: 250 }
 }
 
-const mountTags = ({ model = null as any, max = null as number|null, raw = '' } = {}) => {
+const mountTags = ({ model = null as any, max = null as number|null, raw = '', locked = false } = {}) => {
   const state = { model }
 
   window.Livewire = {
@@ -28,6 +28,7 @@ const mountTags = ({ model = null as any, max = null as number|null, raw = '' } 
   tags.$refs = { input, rawInput }
   tags.$props = {
     max,
+    locked,
     wireModel: { exists: true, livewireId: 'id', name: 'model', modifiers: noModifiers } as any,
     alpineModel: { exists: false, name: '', modifiers: noModifiers }
   }
@@ -165,5 +166,37 @@ describe('Testing the tags component', () => {
 
   it('should start empty when the form value is not a list', () => {
     expect(mountTags({ raw: 'text' }).tags.tags).toEqual([])
+  })
+
+  it('should not change a locked field', () => {
+    const { tags, state, press, paste } = mountTags({ model: ['one', 'two'], locked: true })
+
+    press('removeLast')
+    paste('three,four')
+    tags.remove(0)
+
+    expect(state.model).toEqual(['one', 'two'])
+  })
+
+  it('should keep the tags of a list with gaps', () => {
+    const { tags, state, type } = mountTags({ model: { 1: 'one', 3: 'two' } })
+
+    expect(tags.tags).toEqual(['one', 'two'])
+
+    type('three,')
+
+    expect(state.model).toEqual(['one', 'two', 'three'])
+  })
+
+  it('should show nothing when the model is a text', () => {
+    expect(mountTags({ model: 'one' }).tags.tags).toEqual([])
+  })
+
+  it('should add a tag to a list that already has repeated tags', () => {
+    const { state, type } = mountTags({ model: ['one', 'one'] })
+
+    type('two,')
+
+    expect(state.model).toEqual(['one', 'one', 'two'])
   })
 })

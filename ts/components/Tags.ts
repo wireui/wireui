@@ -12,6 +12,7 @@ export default class Tags extends AlpineComponent {
 
   declare $props: {
     max: number|null
+    locked: boolean
     wireModel: WireModel
     alpineModel: AlpineModel
   }
@@ -21,7 +22,7 @@ export default class Tags extends AlpineComponent {
   get tags (): string[] {
     const tags = this.entangleable.get()
 
-    return Array.isArray(tags) ? tags : []
+    return tags && typeof tags === 'object' ? Object.values(tags) : []
   }
 
   get rawValue (): string {
@@ -88,14 +89,16 @@ export default class Tags extends AlpineComponent {
 
   private add (text: string): void {
     const typed = text.split(/[,\n]/).map(tag => tag.trim()).filter(Boolean)
-    const tags = [...new Set([...this.tags, ...typed])].slice(0, this.$props.max ?? undefined)
+    const missing = [...new Set(typed)].filter(tag => !this.tags.includes(tag))
 
-    if (tags.length > this.tags.length) {
-      this.update(tags)
+    if (missing.length && !this.isFull) {
+      this.update([...this.tags, ...missing].slice(0, this.$props.max ?? undefined))
     }
   }
 
   private update (tags: string[]): void {
+    if (this.$props.locked) return
+
     this.entangleable.set(tags, { triggerBlur: true })
   }
 

@@ -479,6 +479,7 @@ class WireUiConfig
             'tags' => [
                 'class' => Tags\Index::class,
                 'alias' => 'tags',
+                'keep-existing' => true,
             ],
             'textarea' => [
                 'class' => TextField\Textarea::class,

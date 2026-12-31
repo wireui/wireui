@@ -5,6 +5,7 @@
     x-data="wireui_tags"
     :x-props="WireUi::toJs([
         'max'         => is_null($max) ? null : (int) $max,
+        'locked'      => $readonly || $disabled,
         'wireModel'   => WireUi::wireModel(isset($__livewire) ? $this : null, $attributes),
         'alpineModel' => WireUi::alpineModel($attributes),
     ])"
