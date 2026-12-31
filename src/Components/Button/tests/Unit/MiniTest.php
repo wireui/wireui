@@ -3,6 +3,8 @@
 namespace WireUi\Components\Button\tests\Unit;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Blade;
+use Tests\Unit\StrictIcon;
 use WireUi\Components\Button\Mini;
 use WireUi\Components\Button\WireUi\IconSize;
 use WireUi\Components\Button\WireUi\Size\Mini as SizeMini;
@@ -183,4 +185,11 @@ test('it should set the variant of the icon', function () {
 
     expect('<x-mini-button icon="user" icon-variant="solid" />')->render()->toContain($path($solid));
     expect('<x-mini-button icon="user" />')->render()->toContain($path($outline));
+});
+
+test('it should not send an empty variant to a custom icon', function () {
+    Blade::component(StrictIcon::class, 'icon');
+
+    expect('<x-mini-button icon="user" />')->render()->toContain('user regular');
+    expect('<x-mini-button icon="user" icon-variant="fill" />')->render()->toContain('user fill');
 });
