@@ -108,7 +108,13 @@ class ServiceProvider extends Support\ServiceProvider
             $resolver = new ComponentResolver;
 
             foreach (config('wireui.components') as $component) {
-                $blade->component($component['class'], $resolver->addPrefix($component['alias']));
+                $alias = $resolver->addPrefix($component['alias']);
+
+                if (($component['keep-existing'] ?? false) && $resolver->existsInApplication($alias, $blade)) {
+                    continue;
+                }
+
+                $blade->component($component['class'], $alias);
             }
         });
     }

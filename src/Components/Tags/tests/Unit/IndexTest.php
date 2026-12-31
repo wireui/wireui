@@ -14,9 +14,9 @@ test('it should have array properties', function () {
 });
 
 test('it should pass the options to the script', function () {
-    expect('<x-tags name="emails" :max="5" />')->render()->toContain('x-data="wireui_tags"')->toContain('{max:5,');
+    expect('<x-tags name="emails" :max="5" />')->render()->toContain('x-data="wireui_tags"')->toContain('{max:5,locked:false,');
 
-    expect('<x-tags name="emails" />')->render()->toContain('{max:null,');
+    expect('<x-tags name="emails" />')->render()->toContain('{max:null,locked:false,');
 });
 
 test('it should not validate the text input as the field', function () {
@@ -47,3 +47,7 @@ test('it should set random color in component', function () {
 
     expect('<x-tags :$color />')->render(compact('color'))->toContain(data_get($pack, 'class.input'));
 });
+
+test('it should lock the field in the script', function (string $attribute) {
+    expect("<x-tags name=\"emails\" {$attribute} />")->render()->toContain('locked:true,');
+})->with(['readonly', 'disabled']);
