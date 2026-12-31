@@ -29,7 +29,7 @@
                     :attributes="WireUi::extractAttributes($label)"
                     :for="$id"
                 >
-                    {{ $label }}
+                    {{ WireUi::text($label) }}
                 </x-dynamic-component>
             @endif
 
@@ -39,7 +39,7 @@
                     :attributes="WireUi::extractAttributes($corner)"
                     :for="$id"
                 >
-                    {{ $corner }}
+                    {{ WireUi::text($corner) }}
                 </x-dynamic-component>
             @endif
         </div>
@@ -62,7 +62,7 @@
 
                 '!bg-gray-100 bg-gray-100!' => $disabled && !$invalidated,
 
-                $padding =>  $padding,
+                ($padding ?? '') => $padding,
                 'pl-3'   => !$padding && !isset($prepend),
                 'pr-3'   => !$padding && !isset($append),
                 'py-2'   => !$padding && !isset($prepend) && !isset($append),
@@ -91,7 +91,7 @@
                         class="w-4.5 h-4.5 text-current"
                     />
                 @elseif($prefix)
-                    {{ $prefix }}
+                    {{ WireUi::text($prefix) }}
                 @endif
             </div>
         @elseif (isset($prepend))
@@ -124,7 +124,7 @@
                         class="w-4.5 h-4.5"
                     />
                 @elseif($suffix)
-                    {{ $suffix }}
+                    {{ WireUi::text($suffix) }}
                 @elseif($withErrorIcon)
                     <x-dynamic-component
                         :component="WireUi::component('icon')"
@@ -153,7 +153,7 @@
             class="mt-2"
             name="form.wrapper.description"
         >
-            {{ $description }}
+            {{ WireUi::text($description) }}
         </x-dynamic-component>
     @elseif (!$errorless && $invalidated)
         <x-dynamic-component

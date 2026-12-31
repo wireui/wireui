@@ -48,6 +48,27 @@ class IndexTest extends BrowserTestCase
         });
     }
 
+    public function test_it_should_keep_the_dialog_after_livewire_renders_again(): void
+    {
+        $this->browser()
+            ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                window.$wireui.dialog({
+                    id: 'custom',
+                    icon: 'success',
+                    title: 'Token added',
+                    description: 'Hello from the dialog',
+                })
+            JS))
+            ->waitForText('Token added')
+            ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                window.Livewire.first().addEvent('rendered again')
+            JS))
+            ->waitForTextIn('@events', 'rendered again')
+            ->assertSee('Token added')
+            ->assertSee('Hello from the dialog')
+            ->assertSee('OK');
+    }
+
     #[DataProvider('provideAlertMessages')]
     public function test_it_should_show_simple_alert_dialog_from_js(
         string $icon,
@@ -101,6 +122,21 @@ class IndexTest extends BrowserTestCase
             JS))
             ->waitForText($title)->assertSee($title)
             ->waitForText($description)->assertSee($description);
+    }
+
+    public function test_it_should_render_title_and_description_as_text(): void
+    {
+        $this->browser()
+            ->tap(fn (Browser $browser) => $browser->script(<<<'JS'
+                window.$wireui.dialog({
+                    title: '<img src=x onerror="window.injected = true">',
+                    description: '<img src=y onerror="window.injected = true">',
+                })
+            JS))
+            ->waitForText('<img src=x onerror="window.injected = true">')
+            ->waitForText('<img src=y onerror="window.injected = true">')
+            ->pause(500)
+            ->assertScript('window.injected === undefined');
     }
 
     public function test_it_should_close_when_timeout_is_end(): void

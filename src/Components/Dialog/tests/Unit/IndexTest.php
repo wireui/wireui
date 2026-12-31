@@ -138,3 +138,14 @@ test('it should set random type in component', function () {
         data_get($pack, 'class.spacing'),
     ]);
 });
+
+test('it should keep livewire away from the parts that the script fills', function (string $reference) {
+    expect('<x-dialog />')->render()->toContain("x-ref=\"{$reference}\" wire:ignore");
+})->with(['title', 'description', 'iconContainer', 'accept', 'reject', 'close']);
+
+test('it should let livewire update the texts that come from the server', function () {
+    expect('<x-dialog title="Title" description="Description" />')
+        ->render()
+        ->not->toContain('x-ref="title"')
+        ->not->toContain('x-ref="description"');
+});

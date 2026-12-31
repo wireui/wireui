@@ -20,7 +20,7 @@
         </div>
     @endif
 
-    {{ $label ?? $slot }}
+    {{ WireUi::text($label ?? $slot) }}
 
     @if ($rightIcon)
         @php($spinnerRemove = $spinnerRemove->merge([

@@ -1,6 +1,7 @@
 import baseTemplate from './baseTemplate'
 import { Option } from '../types'
 import { Template, InitTemplate } from '.'
+import { escapeHtml } from '@/utils/helpers'
 
 export interface UserTemplate extends Omit<Template, 'config'> {
   config: { src?: string }
@@ -17,13 +18,13 @@ export const template: UserInitTemplate = (config): UserTemplate => ({
   render (option: Option) {
     return baseTemplate(`
       <div class="flex items-center gap-x-3">
-        <img src="${this.getSrc(option)}" class="shrink-0 h-6 w-6 object-cover rounded-full">
+        <img src="${escapeHtml(this.getSrc(option))}" class="shrink-0 h-6 w-6 object-cover rounded-full">
 
         <div :class="{ 'text-sm': Boolean(option.description) }">
-          ${option.label}
+          ${escapeHtml(option.label)}
 
           <span x-show="option.description" class="text-xs opacity-70">
-            <br/> ${option.description}
+            <br/> ${escapeHtml(option.description)}
           </span>
         </div>
       </div>
@@ -32,9 +33,9 @@ export const template: UserInitTemplate = (config): UserTemplate => ({
   renderSelected (option) {
     return `
       <div class="flex items-center gap-x-3">
-        <img src="${this.getSrc(option)}" class="shrink-0 h-6 w-6 object-cover rounded-full">
+        <img src="${escapeHtml(this.getSrc(option))}" class="shrink-0 h-6 w-6 object-cover rounded-full">
 
-        <span>${option.label}</span>
+        <span>${escapeHtml(option.label)}</span>
       </div>
     `
   },

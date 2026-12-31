@@ -48,6 +48,44 @@ class BaseTest extends BrowserTestCase
             ->waitTo(fn (Browser $browser) => $browser->assertSee('Select any value'));
     }
 
+    public function test_it_should_render_option_labels_and_descriptions_as_text(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            public $model = 1;
+
+            public $options = [
+                [
+                    'label' => '<img src=x onerror="window.injected = true">',
+                    'value' => 1,
+                    'description' => '<img src=y onerror="window.injected = true">',
+                ],
+                ['label' => 'Safe Option', 'value' => 2, 'html' => '<img src=z onerror="window.injected = true">'],
+            ];
+
+            public function render(): string
+            {
+                return <<<'BLADE'
+                <div>
+                    <x-select
+                        wire:model.live="model"
+                        label="Single Select"
+                        :options="$options"
+                        option-label="label"
+                        option-value="value"
+                    />
+                </div>
+                BLADE;
+            }
+        })
+            ->waitForText('<img src=x onerror="window.injected = true">')
+            ->toggleSelect()
+            ->waitForSelectOption('Safe Option')
+            ->waitForSelectOption('<img src=y onerror="window.injected = true">')
+            ->pause(500)
+            ->assertScript('window.injected === undefined');
+    }
+
     public function test_it_should_select_one_option_from_simples_options_list(): void
     {
         Livewire::visit(new class extends Component

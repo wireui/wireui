@@ -11,12 +11,12 @@
             data_get($iconSizeClasses, 'label', 'text-base'),
             'font-medium text-white dark:text-gray-200',
         ]) }}>
-            {{ $label }}
+            {{ WireUi::text($label) }}
         </span>
     @elseif ($src)
         <img
-            alt="{{ $alt }}"
-            src="{{ $src }}"
+            alt="{{ WireUi::text($alt) }}"
+            src="{{ WireUi::text($src) }}"
             @class([
                 'shrink-0 object-cover object-center',
                 $roundedClasses,

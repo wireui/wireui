@@ -4,5 +4,5 @@
     $colorClasses,
     $sizeClasses,
 ]) }}>
-    {{ $label ?? $slot }}
+    {{ WireUi::text($label ?? $slot) }}
 </{{ $tag }}>

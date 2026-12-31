@@ -15,5 +15,5 @@
         />
     @endif
 
-    {{ $label ?? $slot }}
+    {{ WireUi::text($label ?? $slot) }}
 </a>
