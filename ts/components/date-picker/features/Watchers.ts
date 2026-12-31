@@ -8,6 +8,8 @@ export default class Watchers extends Feature {
     this.component.$watch('time', (time: string|null) => {
       const selected = this.component.selected
 
+      if (selected?.getTime() === time) return
+
       if (selected) {
         selected.setTime(time ?? '00:00:00')
         this.component.keepTimeWithinLimits(selected)
@@ -84,7 +86,7 @@ export default class Watchers extends Feature {
       value = new FluentDate(new Date(value), this.component.$props.timezone.server).format(this.component.dateFormat)
     }
 
-    if (this.convertsTimezone()) {
+    if (this.component.convertsTimezone) {
       if (isNotEmpty(value) && typeof value === 'string') {
         return new FluentDate(value, this.component.$props.timezone.server, this.component.dateFormat)
           .setTimezone(this.component.localTimezone)
@@ -105,7 +107,7 @@ export default class Watchers extends Feature {
         : []
     }
 
-    if (this.convertsTimezone()) {
+    if (this.component.convertsTimezone) {
       return value instanceof FluentDate
         ? value.format(this.component.dateFormat, this.component.$props.timezone.server)
         : null
@@ -114,10 +116,6 @@ export default class Watchers extends Feature {
     return value instanceof FluentDate
       ? value.format(this.component.dateFormat)
       : null
-  }
-
-  private convertsTimezone (): boolean {
-    return this.component.$props.timezone.enabled && !this.component.isDateOnly
   }
 
   private isInstant (value: string): boolean {

@@ -322,25 +322,31 @@ export default class DatetimePicker extends AlpineComponent {
     this.$events.dispatch('selected::day', day)
   }
 
+  get convertsTimezone (): boolean {
+    return this.$props.timezone.enabled && !this.isDateOnly
+  }
+
   keepTimeWithinLimits (date: FluentDate): void {
-    const { min, max } = this.$props.calendar
+    const min = this.parseTimeLimit(this.$props.calendar.min)
+    const max = this.parseTimeLimit(this.$props.calendar.max)
 
-    if (min) {
-      const minDate = new FluentDate(min, this.localTimezone)
-
-      if (date.isSame(minDate, 'day') && date.isBefore(minDate)) {
-        date.setTime(minDate.getTime())
-      }
+    if (min && date.isSame(min, 'day') && date.isBefore(min)) {
+      date.setTime(min.getTime())
     }
 
-    if (max) {
-      const maxDate = new FluentDate(max, this.localTimezone)
-      const hasTimeLimit = maxDate.getTime() !== '00:00:00'
-
-      if (hasTimeLimit && date.isSame(maxDate, 'day') && date.isAfter(maxDate)) {
-        date.setTime(maxDate.getTime())
-      }
+    if (max && date.isSame(max, 'day') && date.isAfter(max)) {
+      date.setTime(max.getTime())
     }
+  }
+
+  private parseTimeLimit (limit: string|null): FluentDate|null {
+    const isWholeDay = limit?.endsWith('T00:00')
+
+    if (!limit || isWholeDay) return null
+
+    return this.convertsTimezone
+      ? new FluentDate(limit, this.$props.timezone.server).setTimezone(this.localTimezone)
+      : new FluentDate(limit, this.localTimezone)
   }
 
   removeSelectedDate (index: number) {

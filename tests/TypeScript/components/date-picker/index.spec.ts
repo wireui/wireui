@@ -1,7 +1,9 @@
 import DatetimePicker from '@/components/date-picker'
 import { Day } from '@/components/date-picker/interfaces'
+import dataGet from '@/utils/dataGet'
 import FluentDate from '@/utils/date'
-import { AlpineMock } from '@tests/helpers'
+import { AlpineMock, sleep } from '@tests/helpers'
+import Alpine from 'alpinejs'
 
 type Options = {
   model?: any
@@ -22,21 +24,25 @@ const noModifiers = {
   throttle: { exists: false, delay: 250 }
 }
 
-const mountPicker = (options: Options = {}) => {
-  const state = { model: options.model ?? null }
-  const watchers: { [name: string]: CallableFunction } = {}
+const flushWatchers = () => sleep(0)
+
+const mountPicker = async (options: Options = {}) => {
+  const state = { model: options.model ?? null, writes: [] as any[] }
 
   window.Livewire = {
     find: () => ({
       watch: jest.fn(),
       get: () => state.model,
-      $set: (_name: string, value: any) => (state.model = value)
+      $set: (_name: string, value: any) => {
+        state.model = value
+        state.writes.push(value)
+      }
     })
   } as any
 
-  const picker = new DatetimePicker()
+  const picker = Alpine.reactive(new DatetimePicker() as any) as DatetimePicker
 
-  picker.$watch = (name, callback) => (watchers[name] = callback)
+  picker.$watch = (name, callback) => (Alpine as any).watch(() => dataGet(picker, name), callback)
   picker.$nextTick = callback => callback()
   picker.$refs = {
     popover: document.createElement('div'),
@@ -76,17 +82,22 @@ const mountPicker = (options: Options = {}) => {
 
   picker.init()
 
+  await flushWatchers()
+
   return {
     picker,
     state,
-    pick: (date: string) => {
+    pick: async (date: string) => {
       const day = new FluentDate(date)
 
       picker.selectDay({ date, year: day.getYear(), month: day.getMonth() } as Day)
+
+      await flushWatchers()
     },
-    scrollTimeTo: (time: string) => {
+    scrollTimeTo: async (time: string) => {
       picker.time = time
-      watchers.time(time)
+
+      await flushWatchers()
     }
   }
 }
@@ -97,21 +108,21 @@ describe('Testing the datetime picker component', () => {
   afterEach(() => (FluentDate.localTimezone = null))
 
   describe('multiple dates', () => {
-    it.each([[null], [[]]])('should select the first date when the model starts as %j', model => {
-      const { state, pick } = mountPicker({ model, multiple: true })
+    it.each([[null], [[]]])('should select the first date when the model starts as %j', async model => {
+      const { state, pick } = await mountPicker({ model, multiple: true })
 
-      pick('2025-08-10')
+      await pick('2025-08-10')
 
       expect(state.model).toEqual(['2025-08-10'])
     })
 
-    it('should add and remove dates', () => {
-      const { state, pick } = mountPicker({ model: ['2025-08-10'], multiple: true })
+    it('should add and remove dates', async () => {
+      const { state, pick } = await mountPicker({ model: ['2025-08-10'], multiple: true })
 
-      pick('2025-08-12')
+      await pick('2025-08-12')
       expect(state.model).toEqual(['2025-08-10', '2025-08-12'])
 
-      pick('2025-08-10')
+      await pick('2025-08-10')
       expect(state.model).toEqual(['2025-08-12'])
     })
   })
@@ -121,10 +132,10 @@ describe('Testing the datetime picker component', () => {
       ['UTC', 'Europe/Amsterdam'],
       ['UTC', 'America/Sao_Paulo'],
       ['Asia/Tokyo', 'America/Sao_Paulo']
-    ])('should save the picked day with the server in %s and the user in %s', (server, user) => {
-      const { state, pick } = mountPicker({ withoutTime: true, server, user })
+    ])('should save the picked day with the server in %s and the user in %s', async (server, user) => {
+      const { state, pick } = await mountPicker({ withoutTime: true, server, user })
 
-      pick('2025-08-20')
+      await pick('2025-08-20')
 
       expect(state.model).toBe('2025-08-20')
     })
@@ -133,8 +144,8 @@ describe('Testing the datetime picker component', () => {
       ['UTC', 'Europe/Amsterdam'],
       ['UTC', 'America/Sao_Paulo'],
       ['Asia/Tokyo', 'America/Sao_Paulo']
-    ])('should show the saved day with the server in %s and the user in %s', (server, user) => {
-      const { picker } = mountPicker({ model: '2025-08-20', withoutTime: true, server, user })
+    ])('should show the saved day with the server in %s and the user in %s', async (server, user) => {
+      const { picker } = await mountPicker({ model: '2025-08-20', withoutTime: true, server, user })
 
       expect(picker.selected?.toDateString()).toBe('2025-08-20')
     })
@@ -143,8 +154,8 @@ describe('Testing the datetime picker component', () => {
       ['2025-09-29T22:00:00.000000Z', false],
       ['2025-09-29T22:00:00.000000Z', true],
       ['2025-09-30T00:00:00+02:00', false]
-    ])('should show the server day of the instant %s when without timezone is %s', (model, withoutTimezone) => {
-      const { picker } = mountPicker({
+    ])('should show the server day of the instant %s when without timezone is %s', async (model, withoutTimezone) => {
+      const { picker } = await mountPicker({
         model,
         withoutTimezone,
         withoutTime: true,
@@ -155,8 +166,8 @@ describe('Testing the datetime picker component', () => {
       expect(picker.selected?.toDateString()).toBe('2025-09-30')
     })
 
-    it('should not read a day-first date as an instant', () => {
-      const { state, picker, pick } = mountPicker({
+    it('should not read a day-first date as an instant', async () => {
+      const { state, picker, pick } = await mountPicker({
         model: '10-08-2025',
         withoutTime: true,
         parseFormat: 'DD-MM-YYYY',
@@ -165,13 +176,13 @@ describe('Testing the datetime picker component', () => {
 
       expect(picker.selected?.toDateString()).toBe('2025-08-10')
 
-      pick('2025-08-20')
+      await pick('2025-08-20')
 
       expect(state.model).toBe('20-08-2025')
     })
 
-    it('should keep converting the timezone when the format has a time', () => {
-      const { state, picker, pick } = mountPicker({
+    it('should keep converting the timezone when the format has a time', async () => {
+      const { state, picker, pick } = await mountPicker({
         model: '2025-08-09 22:00:00',
         withoutTime: true,
         parseFormat: 'YYYY-MM-DD HH:mm:ss',
@@ -180,62 +191,115 @@ describe('Testing the datetime picker component', () => {
 
       expect(picker.selected?.toDateString()).toBe('2025-08-10')
 
-      pick('2025-08-20')
+      await pick('2025-08-20')
 
       expect(state.model).toBe('2025-08-19 22:00:00')
     })
   })
 
   describe('time limits', () => {
-    it('should lower the time when moving to the max day', () => {
-      const { state, pick } = mountPicker({ model: '2025-09-18 15:00:00', max: '2025-09-20T13:00' })
+    it('should lower the time when moving to the max day', async () => {
+      const { state, pick } = await mountPicker({ model: '2025-09-18 15:00:00', max: '2025-09-20T13:00' })
 
-      pick('2025-09-20')
+      await pick('2025-09-20')
 
       expect(state.model).toBe('2025-09-20 13:00:00')
     })
 
-    it('should raise the time when moving to the min day', () => {
-      const { state, pick } = mountPicker({ model: '2025-09-18 08:00:00', min: '2025-09-16T10:30' })
+    it('should raise the time when moving to the min day', async () => {
+      const { state, pick } = await mountPicker({ model: '2025-09-18 08:00:00', min: '2025-09-16T10:30' })
 
-      pick('2025-09-16')
-
-      expect(state.model).toBe('2025-09-16 10:30:00')
-    })
-
-    it('should start at the min time when the first pick is the min day', () => {
-      const { state, pick } = mountPicker({ min: '2025-09-16T10:30' })
-
-      pick('2025-09-16')
+      await pick('2025-09-16')
 
       expect(state.model).toBe('2025-09-16 10:30:00')
     })
 
-    it('should not scroll the time past the max', () => {
-      const { state, picker, scrollTimeTo } = mountPicker({ model: '2025-09-20 12:00:00', max: '2025-09-20T13:00' })
+    it('should start at the min time when the first pick is the min day', async () => {
+      const { state, pick } = await mountPicker({ min: '2025-09-16T10:30' })
 
-      scrollTimeTo('18:00:00')
+      await pick('2025-09-16')
+
+      expect(state.model).toBe('2025-09-16 10:30:00')
+    })
+
+    it('should not scroll the time past the max', async () => {
+      const { state, picker, scrollTimeTo } = await mountPicker({ model: '2025-09-20 12:00:00', max: '2025-09-20T13:00' })
+
+      await scrollTimeTo('18:00:00')
 
       expect(state.model).toBe('2025-09-20 13:00:00')
       expect(picker.time).toBe('13:00:00')
     })
 
-    it('should keep the time on the days between the limits', () => {
-      const { state, pick } = mountPicker({
+    it('should keep the time on the days between the limits', async () => {
+      const { state, pick } = await mountPicker({
         model: '2025-09-18 15:00:00',
         min: '2025-09-16T20:00',
         max: '2025-09-20T13:00'
       })
 
-      pick('2025-09-19')
+      await pick('2025-09-19')
 
       expect(state.model).toBe('2025-09-19 15:00:00')
     })
 
-    it('should allow any time on the max day when the max has no time', () => {
-      const { state, pick } = mountPicker({ model: '2025-09-18 15:00:00', max: '2025-09-20T00:00' })
+    it.each([
+      ['min', { model: '2025-09-16 08:00:00', min: '2025-09-16T10:30' }],
+      ['max', { model: '2025-09-20 18:00:00', max: '2025-09-20T13:00' }]
+    ])('should not change a saved value that is past the %s', async (_limit, options) => {
+      const { state, picker } = await mountPicker(options)
 
-      pick('2025-09-20')
+      expect(state.writes).toEqual([])
+      expect(picker.time).toBe(options.model.split(' ')[1])
+    })
+
+    it('should read the limits in the timezone of the server', async () => {
+      const { state, scrollTimeTo } = await mountPicker({
+        model: '2025-09-16 15:00:00',
+        min: '2025-09-16T10:30',
+        max: '2025-09-16T20:00',
+        user: 'America/Sao_Paulo'
+      })
+
+      await scrollTimeTo('09:00:00')
+      expect(state.model).toBe('2025-09-16 12:00:00')
+
+      await scrollTimeTo('06:00:00')
+      expect(state.model).toBe('2025-09-16 10:30:00')
+
+      await scrollTimeTo('18:00:00')
+      expect(state.model).toBe('2025-09-16 20:00:00')
+    })
+
+    it('should read the limits as written when there is no timezone', async () => {
+      const { state, scrollTimeTo } = await mountPicker({
+        model: '2025-09-16 15:00:00',
+        max: '2025-09-16T20:00',
+        user: 'America/Sao_Paulo',
+        withoutTimezone: true
+      })
+
+      await scrollTimeTo('21:00:00')
+
+      expect(state.model).toBe('2025-09-16 20:00:00')
+    })
+
+    it('should allow any time on the limit days when the limits have no time in another timezone', async () => {
+      const { state, scrollTimeTo } = await mountPicker({
+        model: '2025-09-16 10:00:00',
+        min: '2025-09-16T00:00',
+        user: 'Europe/Amsterdam'
+      })
+
+      await scrollTimeTo('01:00:00')
+
+      expect(state.model).toBe('2025-09-15 23:00:00')
+    })
+
+    it('should allow any time on the max day when the max has no time', async () => {
+      const { state, pick } = await mountPicker({ model: '2025-09-18 15:00:00', max: '2025-09-20T00:00' })
+
+      await pick('2025-09-20')
 
       expect(state.model).toBe('2025-09-20 15:00:00')
     })
