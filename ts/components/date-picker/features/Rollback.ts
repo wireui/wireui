@@ -18,7 +18,7 @@ export default class Rollback extends Feature {
   }
 
   private watchPopover (state: boolean): void {
-    if (this.component.$props.calendar.multiple.enabled) {
+    if (this.component.hasManyDates) {
       this.selectedRollback = state && this.component.selectedDates.length
         ? this.component.selectedDates?.map(date => date.clone()) ?? []
         : []

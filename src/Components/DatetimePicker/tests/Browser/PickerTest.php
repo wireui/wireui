@@ -276,6 +276,35 @@ class PickerTest extends BrowserTestCase
             ->waitForWrapperValue('11-12-2021 20:44');
     }
 
+    public function test_it_should_select_a_range_of_dates(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            public $period = ['start' => '2021-12-05', 'end' => '2021-12-08'];
+
+            public function render(): string
+            {
+                return <<<'BLADE'
+                <div>
+                    <b dusk="model">{{ $period['start'] }}|{{ $period['end'] }}</b>
+
+                    <x-datetime-picker wire:model.live="period" label="Period" range display-format="YYYY-MM-DD" />
+                </div>
+                BLADE;
+            }
+        })
+            ->waitForAlpineJs()
+            ->waitForWrapperValue('2021-12-05 – 2021-12-08')
+            ->toggleWrapper()
+            ->tap(fn (Browser $browser) => $browser->selectDate('period', 20))
+            ->waitForWrapperValue('2021-12-20 – …')
+            ->assertSeeIn('@model', '2021-12-05|2021-12-08')
+            ->tap(fn (Browser $browser) => $browser->selectDate('period', 16))
+            ->waitForTextIn('@model', '2021-12-16|2021-12-20')
+            ->waitForWrapperValue('2021-12-16 – 2021-12-20')
+            ->assertPopoverIsClosed('period');
+    }
+
     #[DataProvider('datesProvider')]
     public function test_it_should_select_only_the_dates_inside_a_range_min_and_max(int $day, string $model)
     {

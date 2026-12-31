@@ -33,6 +33,7 @@ export default class DatetimePicker extends AlpineComponent {
       user: string|null
     }
     calendar: {
+      range: boolean
       multiple: {
         enabled: boolean
         max: number
@@ -95,12 +96,18 @@ export default class DatetimePicker extends AlpineComponent {
 
   time: string|null = null
 
+  rangeStart: FluentDate|null = null
+
+  get hasManyDates (): boolean {
+    return this.$props.calendar.multiple.enabled || this.$props.calendar.range
+  }
+
   get dateFormat (): string {
     if (this.$props.input.parseFormat) {
       return this.$props.input.parseFormat
     }
 
-    if (this.$props.calendar.multiple.enabled) {
+    if (this.hasManyDates) {
       return 'YYYY-MM-DD'
     }
 
@@ -116,7 +123,7 @@ export default class DatetimePicker extends AlpineComponent {
   }
 
   get selectedDates (): FluentDate[] {
-    if (this.$props.calendar.multiple.enabled) {
+    if (this.hasManyDates) {
       const dates = this.entangleable.get() ?? []
 
       if (Array.isArray(dates)) {
@@ -136,6 +143,12 @@ export default class DatetimePicker extends AlpineComponent {
   }
 
   get selectedRawValue (): string {
+    if (this.$props.calendar.range) {
+      const [start, end] = this.selectedDates.map(date => date.format(this.dateFormat))
+
+      return start ? JSON.stringify({ start, end }) : ''
+    }
+
     if (this.$props.calendar.multiple.enabled) {
       return JSON.stringify(this.selectedDates.map(date => date.format(this.dateFormat)))
     }
@@ -160,17 +173,17 @@ export default class DatetimePicker extends AlpineComponent {
   }
 
   get display (): string|null {
+    if (this.$props.calendar.range) {
+      const [start, end] = this.rangeStart ? [this.rangeStart] : this.selectedDates
+
+      return start ? `${this.displayDate(start)} – ${end ? this.displayDate(end) : '…'}` : null
+    }
+
     if (this.$props.calendar.multiple.enabled) {
       return this.selectedDates.length ? ' ' : null
     }
 
-    if (this.selected) {
-      return this.$props.input.displayFormat
-        ? this.selected.format(this.$props.input.displayFormat)
-        : this.selected.getNativeDate().toLocaleString(navigator.language, this.localeDateConfig)
-    }
-
-    return null
+    return this.selected ? this.displayDate(this.selected) : null
   }
 
   get selectedDatesDisplay (): string[] {
@@ -209,6 +222,12 @@ export default class DatetimePicker extends AlpineComponent {
     return weekDays.slice(startOfWeek).concat(weekDays.slice(0, startOfWeek))
   }
 
+  private displayDate (date: FluentDate): string {
+    return this.$props.input.displayFormat
+      ? date.format(this.$props.input.displayFormat)
+      : date.getNativeDate().toLocaleString(navigator.language, this.localeDateConfig)
+  }
+
   get isMaxMultipleReached () {
     return this.$props.calendar.multiple.enabled
       && this.$props.calendar.multiple.max > 0
@@ -230,6 +249,8 @@ export default class DatetimePicker extends AlpineComponent {
 
       if (state) {
         this.tab = 'calendar'
+      } else {
+        this.rangeStart = null
       }
     })
 
@@ -249,7 +270,11 @@ export default class DatetimePicker extends AlpineComponent {
   }
 
   clear () {
-    this.entangleable.clear()
+    this.rangeStart = null
+
+    this.$props.calendar.range
+      ? this.entangleable.set([], { force: true, triggerBlur: true })
+      : this.entangleable.clear()
 
     this.$events.dispatch('clear')
   }
@@ -270,6 +295,10 @@ export default class DatetimePicker extends AlpineComponent {
 
   selectDay (day: Day) {
     this.releaseActiveElementBlur()
+
+    if (this.$props.calendar.range) {
+      return this.selectRangeDay(day)
+    }
 
     if (this.$props.calendar.multiple.enabled) {
       return this.toggleSelectedDay(day)
@@ -296,6 +325,26 @@ export default class DatetimePicker extends AlpineComponent {
     if (this.$props.timePicker.enabled) {
       return this.tab = 'time-picker'
     }
+
+    if (!this.$props.config.requiresConfirmation) {
+      this.positionable.close()
+    }
+  }
+
+  private selectRangeDay (day: Day) {
+    const date = new FluentDate(day.date)
+
+    if (!this.rangeStart) {
+      this.rangeStart = date
+
+      return this.$events.dispatch('selected::day', day)
+    }
+
+    const range = date.isBefore(this.rangeStart) ? [date, this.rangeStart] : [this.rangeStart, date]
+
+    this.rangeStart = null
+    this.entangleable.set(range, { force: true, triggerBlur: true })
+    this.$events.dispatch('selected::day', day)
 
     if (!this.$props.config.requiresConfirmation) {
       this.positionable.close()
@@ -408,6 +457,7 @@ export default class DatetimePicker extends AlpineComponent {
       isDisabled: this.isDisabled(date),
       isToday: date.isToday(),
       isSelected: this.isSelected(date),
+      isInRange: this.isInRange(date),
       isSelectedMonth: date.getMonth() === this.calendar.month,
     }
   }
@@ -418,8 +468,20 @@ export default class DatetimePicker extends AlpineComponent {
     }
   }
 
+  isInRange (day: FluentDate): boolean {
+    if (!this.$props.calendar.range || this.rangeStart) return false
+
+    const [start, end] = this.selectedDates
+
+    return Boolean(start && end) && day.isBetween(start, end)
+  }
+
   isSelected (day: FluentDate): boolean {
-    if (this.$props.calendar.multiple.enabled) {
+    if (this.rangeStart) {
+      return this.rangeStart.isSame(day, 'day')
+    }
+
+    if (this.hasManyDates) {
       return this.selectedDates.some(date => date.isSame(day, 'day'))
     }
 
