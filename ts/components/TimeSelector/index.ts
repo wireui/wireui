@@ -81,7 +81,11 @@ export default class TimeSelector extends AlpineComponent {
       this.syncTimeSelection(this.timeInput)
     })
 
-    this.entangleable.watch(time => this.syncTimeSelection(time))
+    this.entangleable.watch(time => {
+      this.timeInput = time
+
+      this.syncTimeSelection(time)
+    })
 
     if (this.$props.wireModel.exists) {
       new SupportsLivewire(this.entangleable, this.$props.wireModel)

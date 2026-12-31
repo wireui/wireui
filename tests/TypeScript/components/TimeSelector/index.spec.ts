@@ -56,6 +56,15 @@ describe('Testing the time selector component', () => {
     expect(current(selector.$refs.minutes)).toBe('30')
   })
 
+  it('should keep the bound time in the input when it arrives after the start', () => {
+    const { selector } = mountSelector(1, '')
+
+    selector.entangleable.set('16:20:00')
+
+    expect(selector.timeInput).toBe('16:20:00')
+    expect(current(selector.$refs.hours)).toBe('16')
+  })
+
   it('should keep the seconds untouched by the interval', () => {
     const { selector } = mountSelector(15, '10:30:07')
 
