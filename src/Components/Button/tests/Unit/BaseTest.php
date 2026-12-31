@@ -26,6 +26,7 @@ test('it should have array properties', function () {
         'full' => false,
         'icon' => null,
         'label' => null,
+        'icon-variant' => null,
         'right-icon' => null,
         'wire-load-enabled' => false,
         'use-validation-colors' => false,
@@ -180,4 +181,20 @@ test('it should set random rounded in component', function () {
     expect($this->component->roundedClasses)->toBe($class);
 
     expect('<x-button :$rounded />')->render(compact('rounded'))->toContain($class);
+});
+
+test('it should set the variant of the icon', function () {
+    $solid = render('<x-icon name="user" variant="solid" />');
+    $outline = render('<x-icon name="user" />');
+
+    $path = fn (string $html): string => str($html)->betweenFirst(' d="', '"')->toString();
+
+    expect('<x-button icon="user" icon-variant="solid" />')->render()->toContain($path($solid));
+    expect('<x-button icon="user" />')->render()->toContain($path($outline));
+});
+
+test('it should set the variant of the right icon', function () {
+    $solid = str(render('<x-icon name="user" variant="solid" />'))->betweenFirst(' d="', '"')->toString();
+
+    expect('<x-button right-icon="user" icon-variant="solid" />')->render()->toContain($solid);
 });

@@ -25,6 +25,7 @@ test('it should have array properties', function () {
     expect($props)->toBe([
         'icon' => null,
         'label' => null,
+        'icon-variant' => null,
         'wire-load-enabled' => false,
         'use-validation-colors' => false,
     ]);
@@ -172,4 +173,14 @@ test('it should set random rounded in component', function () {
     expect($this->component->roundedClasses)->toBe($class);
 
     expect('<x-mini-button :$rounded />')->render(compact('rounded'))->toContain($class);
+});
+
+test('it should set the variant of the icon', function () {
+    $solid = render('<x-icon name="user" variant="solid" />');
+    $outline = render('<x-icon name="user" />');
+
+    $path = fn (string $html): string => str($html)->betweenFirst(' d="', '"')->toString();
+
+    expect('<x-mini-button icon="user" icon-variant="solid" />')->render()->toContain($path($solid));
+    expect('<x-mini-button icon="user" />')->render()->toContain($path($outline));
 });

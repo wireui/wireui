@@ -108,3 +108,11 @@ test('it should render all wireui scripts variation', function (string $text) {
 
     expect($html)->toContain('/wireui/assets/scripts');
 })->with('wireui::scripts');
+
+test('it should render relative asset urls', function () {
+    expect(render('<wireui:scripts :absolute="false" />'))->toBe(WireUiDirectives::scripts(false));
+
+    expect(render('<wireui:styles :absolute="false"/>'))->toBe(WireUiDirectives::styles(false));
+
+    expect(render('<wireui:scripts :absolute="$absolute" />', ['absolute' => true]))->toBe(WireUiDirectives::scripts());
+});

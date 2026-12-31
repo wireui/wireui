@@ -1,9 +1,16 @@
 <div @class([
-        'fixed inset-0 flex items-end justify-center px-4 py-6 pointer-events-none sm:p-5 sm:pt-4',
+        'fixed inset-0 flex',
+        $mobilePosition === 'top' ? 'items-start' : 'items-end',
+        'justify-center px-4 py-6 pointer-events-none sm:p-5 sm:pt-4',
         $positionClasses,
         $zIndex,
     ])
      x-data="wireui_notifications"
+     x-props="{{ WireUi::toJs([
+        'timeout'      => $timeout,
+        'notification' => session('wireui:notification'),
+        'confirmation' => session('wireui:confirm-notification'),
+     ]) }}"
      x-on:wireui:notification.window="addNotification($event.detail)"
      x-on:wireui:confirm-notification.window="addConfirmNotification($event.detail)"
      wire:ignore>

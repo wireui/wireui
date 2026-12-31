@@ -12,6 +12,7 @@
             <x-dynamic-component
                 :component="WireUi::component('icon')"
                 :name="$icon"
+                :variant="$iconVariant"
                 @class([$iconSizeClasses, 'shrink-0'])
             />
         @else

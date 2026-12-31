@@ -10,6 +10,11 @@ export default (): Notifications => ({
   notifications: [],
 
   init () {
+    const { notification, confirmation } = this.$props
+
+    if (notification) this.addNotification(notification)
+    if (confirmation) this.addConfirmNotification(confirmation)
+
     this.$nextTick(() => {
       window.Wireui.dispatchHook('notifications:load')
     })
@@ -43,17 +48,22 @@ export default (): Notifications => ({
       })
     }
   },
+  withTimeout (options) {
+    const { timeout = 8500 } = this.$props
+
+    return { timeout, ...options }
+  },
   addNotification (data) {
     const { options, componentId } = Array.isArray(data) ? data[0] : data
 
-    const notification = parseNotification(options, componentId)
+    const notification = parseNotification(this.withTimeout(options), componentId)
 
     this.proccessNotification(notification)
   },
   addConfirmNotification (data) {
     const { options, componentId } = Array.isArray(data) ? data[0] : data
 
-    const notification = parseConfirmation(options, componentId)
+    const notification = parseConfirmation(this.withTimeout(options), componentId)
 
     this.proccessNotification(notification)
   },
