@@ -24,6 +24,7 @@ export default class TimeSelector extends AlpineComponent {
   }
 
   declare $props: {
+    interval: number
     militaryTime: boolean
     withoutSeconds: boolean
     disabled: boolean
@@ -116,7 +117,7 @@ export default class TimeSelector extends AlpineComponent {
 
     this.$skipNextWatcher('selection', () => {
       this.selection = {
-        minutes: Number(minutes) || 0,
+        minutes: this.previousMinuteStep(Number(minutes) || 0),
         seconds: Number(seconds) || 0,
         hours: Number(hours),
         period
@@ -169,7 +170,7 @@ export default class TimeSelector extends AlpineComponent {
   }
 
   private setupMinutesCol (): void {
-    const minutes = this.makeArray(60)
+    const minutes = this.makeArray(60).filter(minute => minute === this.previousMinuteStep(minute))
 
     this.scrollable.minutes = new ScrollableOptions(
       this.$refs.minutes,
@@ -210,6 +211,10 @@ export default class TimeSelector extends AlpineComponent {
         this.selection.period = period
       })
       .start()
+  }
+
+  private previousMinuteStep (minute: number): number {
+    return minute - minute % this.$props.interval
   }
 
   private getHoursOptions (): number[] {

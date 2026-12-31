@@ -231,7 +231,7 @@ class WireUiConfig
     {
         return self::wrapper(self::mix([
             'default' => [
-                'interval' => 10,
+                'interval' => 1,
                 'timezone' => null,
                 'right-icon' => 'calendar',
                 'time-format' => 12,
@@ -260,6 +260,7 @@ class WireUiConfig
     {
         return self::mix([
             'default' => [
+                'interval' => 1,
                 'borderless' => false,
                 'shadowless' => false,
                 'military-time' => false,

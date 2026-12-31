@@ -109,6 +109,12 @@ export default class DatetimePicker extends AlpineComponent {
       : 'YYYY-MM-DD'
   }
 
+  get isDateOnly (): boolean {
+    const formatWithoutLiterals = this.dateFormat.replace(/\[[^\]]*]/g, '')
+
+    return !/[HhKkXx]|LT|L{3,4}|l{3,4}/.test(formatWithoutLiterals)
+  }
+
   get selectedDates (): FluentDate[] {
     if (this.$props.calendar.multiple.enabled) {
       const dates = this.entangleable.get() ?? []
@@ -277,6 +283,8 @@ export default class DatetimePicker extends AlpineComponent {
 
         date.setTime(this.time)
       }
+
+      this.keepTimeWithinLimits(date)
     }
 
     this.entangleable.set(date, { triggerBlur: true })
@@ -295,7 +303,7 @@ export default class DatetimePicker extends AlpineComponent {
   }
 
   private toggleSelectedDay (day: Day) {
-    const dates = this.entangleable.get() as FluentDate[]
+    const dates = [...this.selectedDates]
     const date = new FluentDate(day.date)
     const index = dates.findIndex(selected => selected.isSame(date, 'date'))
     const shouldSelect = index === -1 && !this.isMaxMultipleReached
@@ -312,6 +320,27 @@ export default class DatetimePicker extends AlpineComponent {
     this.entangleable.set(dates, { force: true, triggerBlur: true })
 
     this.$events.dispatch('selected::day', day)
+  }
+
+  keepTimeWithinLimits (date: FluentDate): void {
+    const { min, max } = this.$props.calendar
+
+    if (min) {
+      const minDate = new FluentDate(min, this.localTimezone)
+
+      if (date.isSame(minDate, 'day') && date.isBefore(minDate)) {
+        date.setTime(minDate.getTime())
+      }
+    }
+
+    if (max) {
+      const maxDate = new FluentDate(max, this.localTimezone)
+      const hasTimeLimit = maxDate.getTime() !== '00:00:00'
+
+      if (hasTimeLimit && date.isSame(maxDate, 'day') && date.isAfter(maxDate)) {
+        date.setTime(maxDate.getTime())
+      }
+    }
   }
 
   removeSelectedDate (index: number) {

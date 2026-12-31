@@ -23,7 +23,7 @@ test('it should have array properties', function () {
         'max' => null,
         'min' => null,
         'label' => null,
-        'interval' => 10,
+        'interval' => 1,
         'max-time' => 24,
         'min-time' => 0,
         'multiple' => false,
@@ -144,3 +144,12 @@ test('it should set random rounded in component', function () {
         ->render(compact('rounded'))
         ->toContain(data_get($class, 'input'));
 });
+
+test('it should pass the interval to the time selector', function (string $attribute, string $expected) {
+    expect("<x-datetime-picker {$attribute} />")
+        ->render()
+        ->toContain("x-props=\"{interval:{$expected},militaryTime");
+})->with([
+    'default' => ['', '1'],
+    'custom' => ['interval="15"', '15'],
+]);

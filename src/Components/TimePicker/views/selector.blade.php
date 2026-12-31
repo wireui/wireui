@@ -9,6 +9,7 @@
         $shadowClasses                                   => !$shadowless,
     ])->whereDoesntStartWith(['wire:model', 'x-model']) }}
     x-props="{{ WireUi::toJs([
+        'interval'       => (int) $interval,
         'militaryTime'   => $militaryTime,
         'withoutSeconds' => $withoutSeconds,
         'disabled'       => $disabled,

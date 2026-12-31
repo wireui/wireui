@@ -18,6 +18,7 @@ test('it should have array properties', function () {
     $props = $this->invokeProperty($this->component, 'props');
 
     expect($props)->toBe([
+        'interval' => 1,
         'borderless' => false,
         'shadowless' => false,
         'military-time' => false,

@@ -15,6 +15,7 @@ class Selector extends WireUiComponent
     protected array $packs = ['shadow'];
 
     protected array $props = [
+        'interval' => 1,
         'borderless' => false,
         'shadowless' => false,
         'military-time' => false,
