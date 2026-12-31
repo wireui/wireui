@@ -100,6 +100,16 @@ describe('Testing negative values in the currency input', () => {
     expect(input.input).toBe('1,234.5')
   })
 
+  it('should clear a lone minus sign when leaving the field', () => {
+    const input = new Currency()
+    const { type } = mountInput(input, config)
+
+    type('-')
+    input.onBlur()
+
+    expect(input.input).toBeNull()
+  })
+
   it('should save the negative number', () => {
     const input = new Currency()
     const { type } = mountInput(input, config)

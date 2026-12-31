@@ -15,8 +15,8 @@
         </span>
     @elseif ($src)
         <img
-            alt="{{ $alt }}"
-            src="{{ $src }}"
+            alt="{{ WireUi::text($alt) }}"
+            src="{{ WireUi::text($src) }}"
             @class([
                 'shrink-0 object-cover object-center',
                 $roundedClasses,

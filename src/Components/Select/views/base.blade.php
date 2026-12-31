@@ -221,7 +221,7 @@
                         x-show="displayOptions.length === 0"
                         x-on:click="search ? resetSearch() : positionable.close()"
                     >
-                        {{ $emptyMessage ?? trans('wireui::messages.empty_options') }}
+                        {{ WireUi::text($emptyMessage ?? trans('wireui::messages.empty_options')) }}
                     </div>
                 @endunless
 

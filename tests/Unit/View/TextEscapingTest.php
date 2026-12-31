@@ -10,6 +10,7 @@ $texts = [
     'input suffix' => '<x-input name="field" %s />|suffix',
     'select label' => '<x-select name="field" %s />|label',
     'native select placeholder' => '<x-native-select name="field" :options="[1]" %s />|placeholder',
+    'select empty message' => '<x-select name="field" %s />|empty-message',
     'toggle label' => '<x-toggle name="field" %s />|label',
     'toggle left label' => '<x-toggle name="field" %s />|left-label',
     'toggle description' => '<x-toggle name="field" %s />|description',
@@ -21,6 +22,7 @@ $texts = [
     'mini badge' => '<x-mini-badge %s />|label',
     'link' => '<x-link %s />|label',
     'avatar' => '<x-avatar %s />|label',
+    'avatar alt' => '<x-avatar src="/a.png" %s />|alt',
     'dropdown item' => '<x-dropdown.item %s />|label',
     'dropdown header' => '<x-dropdown.header %s />|label',
     'card title' => '<x-card %s />|title',
@@ -89,4 +91,25 @@ test('it should never render a user option text as markup', function (string $at
 })->with([
     'label' => [':label="$text"'],
     'description' => ['label="a" :description="$text"'],
+]);
+
+test('it should show the title of the errors as it was written', function (string $attribute) {
+    $this->withViewErrors(['name' => 'Required']);
+
+    expect("<x-errors {$attribute} />")
+        ->render(['text' => "Quelque chose n'est pas valide"])
+        ->toContain('Quelque chose n&#039;est pas valide');
+})->with([
+    'bound' => [':title="$text"'],
+    'echoed' => ['title="{{ $text }}"'],
+]);
+
+test('it should keep the query string of an image', function (string $component) {
+    expect($component)
+        ->render(['url' => 'https://example.com/a.png?expires=1&signature=2'])
+        ->toContain('src="https://example.com/a.png?expires=1&amp;signature=2"');
+})->with([
+    'avatar' => ['<x-avatar :src="$url" />'],
+    'user option' => ['<x-select.user-option value="1" label="a" :src="$url" />'],
+    'user option from an array' => ['<x-select.user-option value="1" label="a" :option="[\'src\' => $url]" />'],
 ]);

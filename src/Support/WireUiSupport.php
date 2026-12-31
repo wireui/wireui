@@ -59,6 +59,7 @@ class WireUiSupport
             return match (true) {
                 $value instanceof WireDirective => $this->entangle($value),
                 is_array($value) => $this->jsonParse($value),
+                $value instanceof HtmlString => Js::from(htmlspecialchars_decode($value->toHtml()))->toHtml(),
                 is_object($value) => $this->jsonParse($value),
                 // WHY: Blade already escaped the strings that came from component attributes
                 is_string($value) => Js::from(htmlspecialchars_decode($value))->toHtml(),
