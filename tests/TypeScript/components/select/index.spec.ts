@@ -7,6 +7,7 @@ type Mount = {
   options?: any[]
   multiselect?: boolean
   asyncData?: Partial<Props['asyncData']>
+  optionTemplate?: string
 }
 
 const noModifiers = {
@@ -20,7 +21,7 @@ const makeOptions = (values: any[]): Option[] => {
   return values.map(value => ({ value, label: `Option ${value}` }))
 }
 
-const mountSelect = ({ model = null, options = [], multiselect = false, asyncData = {} }: Mount = {}) => {
+const mountSelect = ({ model = null, options = [], multiselect = false, asyncData = {}, optionTemplate }: Mount = {}) => {
   const state = { model, writes: [] as any[] }
   const watchers: { [name: string]: CallableFunction } = {}
   let syncFromServer: CallableFunction = jest.fn()
@@ -56,6 +57,14 @@ const mountSelect = ({ model = null, options = [], multiselect = false, asyncDat
     listing: document.createElement('ul'),
     container: document.createElement('div')
   }
+
+  if (optionTemplate) {
+    const template = document.createElement('template')
+
+    template.innerHTML = optionTemplate
+    select.$refs.optionTemplate = template
+  }
+
   select.$props = {
     hasSlot: false,
     searchable: true,
@@ -249,6 +258,29 @@ describe('Testing the select component', () => {
       await flushPromises()
 
       expect(select.selected).toBeUndefined()
+    })
+  })
+
+  describe('option template', () => {
+    const optionTemplate = '<b x-text="option.email"></b>'
+
+    it('should render every option with the template', () => {
+      const { select } = mountSelect({ options: makeOptions([1]), optionTemplate })
+
+      expect(select.renderOption(select.options[0])).toContain(optionTemplate)
+      expect(select.renderOption(select.options[0])).toContain('select-option')
+    })
+
+    it('should not put the values of the option in the markup', () => {
+      const { select } = mountSelect({ options: [{ value: 1, label: '<img src=x>' }], optionTemplate })
+
+      expect(select.renderOption(select.options[0])).not.toContain('<img src=x>')
+    })
+
+    it('should keep the markup of a slot option', () => {
+      const { select } = mountSelect({ options: makeOptions([1]), optionTemplate })
+
+      expect(select.renderOption({ value: 1, label: 'One', html: '<i>One</i>' })).toContain('<i>One</i>')
     })
   })
 })

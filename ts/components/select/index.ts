@@ -22,6 +22,7 @@ export default class Select extends AlpineComponent {
     optionsContainer: HTMLElement
     listing: HTMLElement
     container: HTMLElement
+    optionTemplate?: HTMLTemplateElement
   }
 
   declare $props: Props
@@ -760,6 +761,10 @@ export default class Select extends AlpineComponent {
   renderOption (option: Option): string {
     if (option.html) {
       return baseTemplate(option.html)
+    }
+
+    if (this.$refs?.optionTemplate) {
+      return baseTemplate(this.$refs.optionTemplate.innerHTML)
     }
 
     if (option.template) {

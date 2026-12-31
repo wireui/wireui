@@ -34,6 +34,10 @@
         <div hidden x-ref="json">{{ WireUi::toJs($optionsToArray()) }}</div>
         <div hidden x-ref="slot">{{ $slot }}</div>
 
+        @isset ($option)
+            <template x-ref="optionTemplate">{{ $option }}</template>
+        @endisset
+
         <x-wireui-wrapper::hidden
             :id="$id"
             :name="$name"
@@ -50,7 +54,7 @@
     </div>
 
     @include('wireui-wrapper::components.slots', [
-        'except' => ['append', 'label', 'beforeOptions', 'afterOptions'],
+        'except' => ['append', 'label', 'option', 'beforeOptions', 'afterOptions'],
     ])
 
     @if ($label)
