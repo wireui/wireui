@@ -7,7 +7,7 @@ return [
     'search_here' => 'Potraži ovde',
     'date_picker' => [
         'months' => ['Januar', 'Februar', 'Mart', 'April', 'Maj', 'Jun', 'Jul', 'Avgust', 'Septembar', 'Oktobar', 'Novembar', 'Decembar'],
-        'days' => ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'],
+        'days' => ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'],
         'tomorrow' => 'Sutra',
         'today' => 'Danas',
         'yesterday' => 'Juče',
@@ -17,9 +17,13 @@ return [
         'cancel' => 'Otkaži',
     ],
     'errors' => [
-        'title' => 'Došlo je do greške u unosu|Došlo je do {errors} grešaka u unosu',
+        'title' => 'Došlo je do {errors} greške u unosu|Došlo je do {errors} greške u unosu|Došlo je do {errors} grešaka u unosu',
     ],
     'labels' => [
         'remove' => 'Ukloni',
+    ],
+    'file' => [
+        'choose' => 'Izaberi datoteku ili je prevuci ovde',
+        'choose_many' => 'Izaberi datoteke ili ih prevuci ovde',
     ],
 ];
