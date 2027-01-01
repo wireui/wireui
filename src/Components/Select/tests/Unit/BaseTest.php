@@ -141,3 +141,17 @@ test('it should show the search placeholder as it was written', function (string
     'bound' => [':search-placeholder="$text"'],
     'echoed' => ['search-placeholder="{{ $text }}"'],
 ]);
+
+test('it should keep the option slot as a template for the script', function () {
+    $html = render('<x-select name="user" :options="[[\'id\' => 1, \'name\' => \'Ana\']]" option-label="name" option-value="id">
+        <x-slot:option><b x-text="option.email"></b></x-slot:option>
+    </x-select>');
+
+    expect($html)->toMatch('/<template x-ref="optionTemplate">\s*<b x-text="option\.email"><\/b>\s*<\/template>/');
+
+    expect(substr_count($html, 'option.email'))->toBe(1);
+});
+
+test('it should not render an option template without the slot', function () {
+    expect('<x-select name="user" />')->render()->not->toContain('optionTemplate');
+});
