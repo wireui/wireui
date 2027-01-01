@@ -20,7 +20,8 @@ class Picker extends WireUiComponent
         'max' => null,
         'min' => null,
         'label' => null,
-        'interval' => 10,
+        'range' => false,
+        'interval' => 1,
         'max-time' => 24,
         'min-time' => 0,
         'multiple' => false, // boolean
@@ -58,6 +59,12 @@ class Picker extends WireUiComponent
 
         $this->min = Carbon::make($this->min);
         $this->max = Carbon::make($this->max);
+
+        if (is_array($this->value)) {
+            $this->value = json_encode($this->value);
+        }
+
+        $this->setVariables('value');
     }
 
     protected function blade(): View

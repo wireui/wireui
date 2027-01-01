@@ -32,6 +32,7 @@ class Solid extends ComponentPack
             Color::STONE => 'text-white bg-stone-500 dark:bg-stone-700',
             Color::RED => 'text-white bg-red-500 dark:bg-red-700',
             Color::ORANGE => 'text-white bg-orange-500 dark:bg-orange-700',
+            Color::YELLOW => 'text-white bg-yellow-500 dark:bg-yellow-700',
             Color::AMBER => 'text-white bg-amber-500 dark:bg-amber-700',
             Color::LIME => 'text-white bg-lime-500 dark:bg-lime-700',
             Color::GREEN => 'text-white bg-green-500 dark:bg-green-700',

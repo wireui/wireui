@@ -211,6 +211,35 @@ class PickerTest extends BrowserTestCase
             ->waitForWrapperValue('11-12-2021 20:44');
     }
 
+    public function test_it_should_start_the_time_from_the_selected_value(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            public $model = '2021-12-25T16:20:00';
+
+            public function render(): string
+            {
+                return <<<'BLADE'
+                <div>
+                    <x-badge dusk="model" :label="$model" />
+
+                    <x-datetime-picker
+                        wire:model.live="model"
+                        label="Date and Time"
+                        without-timezone
+                    />
+                </div>
+                BLADE;
+            }
+        })
+            ->assertInputValue('model', '2021-12-25 16:20:00')
+            ->toggleWrapper()
+            ->tap(fn (Browser $browser) => $browser->selectDate('model', 11))
+            ->waitForTextIn('@model', '2021-12-11 16:20:00')
+            ->downTimePicker('hours')
+            ->assertInputValue('model', '2021-12-11 15:20:00');
+    }
+
     public function test_it_should_select_date_and_time_when_using_blur(): void
     {
         Livewire::visit(new class extends Component
@@ -245,6 +274,35 @@ class PickerTest extends BrowserTestCase
             ->assertInputValue('model', '2021-12-11 20:44:39')
             ->toggleWrapper()
             ->waitForWrapperValue('11-12-2021 20:44');
+    }
+
+    public function test_it_should_select_a_range_of_dates(): void
+    {
+        Livewire::visit(new class extends Component
+        {
+            public $period = ['start' => '2021-12-05', 'end' => '2021-12-08'];
+
+            public function render(): string
+            {
+                return <<<'BLADE'
+                <div>
+                    <b dusk="model">{{ $period['start'] }}|{{ $period['end'] }}</b>
+
+                    <x-datetime-picker wire:model.live="period" label="Period" range display-format="YYYY-MM-DD" />
+                </div>
+                BLADE;
+            }
+        })
+            ->waitForAlpineJs()
+            ->waitForWrapperValue('2021-12-05 – 2021-12-08')
+            ->toggleWrapper()
+            ->tap(fn (Browser $browser) => $browser->selectDate('period', 20))
+            ->waitForWrapperValue('2021-12-20 – …')
+            ->assertSeeIn('@model', '2021-12-05|2021-12-08')
+            ->tap(fn (Browser $browser) => $browser->selectDate('period', 16))
+            ->waitForTextIn('@model', '2021-12-16|2021-12-20')
+            ->waitForWrapperValue('2021-12-16 – 2021-12-20')
+            ->assertPopoverIsClosed('period');
     }
 
     #[DataProvider('datesProvider')]

@@ -24,6 +24,7 @@ use WireUi\Components\Switcher;
 use WireUi\Components\Tags;
 use WireUi\Components\TextField;
 use WireUi\Components\TimePicker;
+use WireUi\Components\Tooltip;
 use WireUi\Components\Wrapper;
 use WireUi\Enum\Packs;
 
@@ -236,7 +237,7 @@ class WireUiConfig
     {
         return self::wrapper(self::mix([
             'default' => [
-                'interval' => 10,
+                'interval' => 1,
                 'timezone' => null,
                 'right-icon' => 'calendar',
                 'time-format' => 12,
@@ -265,6 +266,7 @@ class WireUiConfig
     {
         return self::mix([
             'default' => [
+                'interval' => 1,
                 'borderless' => false,
                 'shadowless' => false,
                 'military-time' => false,
@@ -505,6 +507,11 @@ class WireUiConfig
             'toggle' => [
                 'class' => Switcher\Toggle::class,
                 'alias' => 'toggle',
+            ],
+            'tooltip' => [
+                'class' => Tooltip\Index::class,
+                'alias' => 'tooltip',
+                'keep-existing' => true,
             ],
             /**
              * Popovers

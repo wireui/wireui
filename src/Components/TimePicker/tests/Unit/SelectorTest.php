@@ -18,6 +18,7 @@ test('it should have array properties', function () {
     $props = $this->invokeProperty($this->component, 'props');
 
     expect($props)->toBe([
+        'interval' => 1,
         'borderless' => false,
         'shadowless' => false,
         'military-time' => false,
@@ -85,3 +86,7 @@ test('it should set random rounded in component', function () {
         ->render(compact('rounded'))
         ->toContain(data_get($class, 'input'));
 });
+
+test('it should fall back to every minute when the interval is not valid', function (string $interval) {
+    expect("<x-time-selector interval=\"{$interval}\" />")->render()->toContain('{interval:1,');
+})->with(['0', '-5', 'abc']);

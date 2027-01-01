@@ -17,5 +17,6 @@ export interface Day {
   isDisabled: boolean
   isToday: boolean
   isSelected: boolean
+  isInRange: boolean
   isSelectedMonth: boolean
 }

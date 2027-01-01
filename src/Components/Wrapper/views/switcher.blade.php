@@ -23,6 +23,7 @@
                 :for="$id"
             >
                 {{ WireUi::text($leftLabel) }}
+                @includeUnless($label, 'wireui-wrapper::components.required-mark')
             </x-dynamic-component>
         @endif
 
@@ -35,6 +36,7 @@
                 :for="$id"
             >
                 {{ WireUi::text($label) }}
+                @include('wireui-wrapper::components.required-mark')
             </x-dynamic-component>
         @endif
     </div>

@@ -19,7 +19,7 @@ class Maskable extends WireUiComponent
 
     protected function exclude(): array
     {
-        return ['x-on:blur'];
+        return ['x-on:blur', 'wire:model'];
     }
 
     protected function include(): array
@@ -28,11 +28,16 @@ class Maskable extends WireUiComponent
             'cy',
             'id',
             'dusk',
+            'wire:',
             'x-on:',
             'readonly',
             'required',
+            'autofocus',
             'placeholder',
             'autocomplete',
+            'x-bind:disabled',
+            'x-bind:readonly',
+            'x-bind:required',
         ];
     }
 

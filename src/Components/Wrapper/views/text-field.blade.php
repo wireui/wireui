@@ -30,6 +30,7 @@
                     :for="$id"
                 >
                     {{ WireUi::text($label) }}
+                    @include('wireui-wrapper::components.required-mark')
                 </x-dynamic-component>
             @endif
 

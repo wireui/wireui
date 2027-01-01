@@ -1,12 +1,21 @@
 import Feature from '@/components/date-picker/features/Feature'
 import FluentDate from '@/utils/date'
 import { SupportsAlpine, SupportsLivewire } from '@/alpine/modules/entangleable'
-import { isNotEmpty } from '@/utils/helpers'
+import { isNotEmpty, jsonParse } from '@/utils/helpers'
+
+type ModelValue = string|string[]|{ start: string|null, end: string|null }|null
 
 export default class Watchers extends Feature {
   init (): void {
     this.component.$watch('time', (time: string|null) => {
-      this.component.selected?.setTime(time ?? '00:00:00')
+      const selected = this.component.selected
+
+      if (selected?.getTime() === time) return
+
+      if (selected) {
+        selected.setTime(time ?? '00:00:00')
+        this.component.keepTimeWithinLimits(selected)
+      }
 
       this.component.entangleable.runSetCallbacks()
     })
@@ -17,13 +26,16 @@ export default class Watchers extends Feature {
       }
 
       if (!date) {
-        const emptyValue = this.component.$props.calendar.multiple.enabled ? [] : null
+        const emptyValue = this.component.hasManyDates ? [] : null
 
         return this.$events.dispatch('clear', emptyValue)
       }
 
       this.component.calendar.dates.forEach(day => {
-        day.isSelected = this.component.isSelected(new FluentDate(day.date))
+        const date = new FluentDate(day.date)
+
+        day.isSelected = this.component.isSelected(date)
+        day.isInRange = this.component.isInRange(date)
       })
 
       if (isNotEmpty(date)) {
@@ -45,14 +57,14 @@ export default class Watchers extends Feature {
     if (this.component.$props.wireModel.exists) {
       new SupportsLivewire(this.component.entangleable, this.component.$props.wireModel, preventInitialFill)
         .toLivewire((value: FluentDate|FluentDate[]|null) => this.fromComponent(value))
-        .fromLivewire((value: string|string[]|null) => this.toComponent(value))
+        .fromLivewire((value: ModelValue) => this.toComponent(value))
         .fillValueFromLivewire()
     }
 
     if (this.component.$props.alpineModel.exists) {
       new SupportsAlpine(this.component.$root, this.component.entangleable, this.component.$props.alpineModel, preventInitialFill)
         .toAlpine((value: FluentDate|FluentDate[]|null) => this.fromComponent(value))
-        .fromAlpine((value: string|string[]|null) => this.toComponent(value))
+        .fromAlpine((value: ModelValue) => this.toComponent(value))
         .fillValueFromAlpine()
     }
 
@@ -68,42 +80,67 @@ export default class Watchers extends Feature {
     }
   }
 
-  toComponent (value: string|string[]|null): FluentDate|FluentDate[]|null {
+  toComponent (value: ModelValue): FluentDate|FluentDate[]|null {
+    if (this.component.$props.calendar.range) {
+      return this.parseRange(value)
+    }
+
     if (this.component.$props.calendar.multiple.enabled) {
       return Array.isArray(value)
         ? value.map(date => new FluentDate(date, this.component.localTimezone, this.component.dateFormat))
         : []
     }
 
-    if (this.component.$props.timezone.enabled) {
-      if (isNotEmpty(value) && typeof value === 'string') {
-        return new FluentDate(value, this.component.$props.timezone.server, this.component.dateFormat)
-          .setTimezone(this.component.localTimezone)
-      }
-
-      return null
-    }
-
-    return isNotEmpty(value) && typeof value === 'string'
-      ? new FluentDate(value, this.component.localTimezone, this.component.dateFormat)
+    return typeof value === 'string' && isNotEmpty(value)
+      ? this.parseDate(value)
       : null
   }
 
-  fromComponent (value: FluentDate|FluentDate[]|null): string|string[]|null {
+  fromComponent (value: FluentDate|FluentDate[]|null): ModelValue {
+    if (this.component.$props.calendar.range) {
+      const [start = null, end = null] = Array.isArray(value) ? value.map(date => this.formatDate(date)) : []
+
+      return { start, end }
+    }
+
     if (this.component.$props.calendar.multiple.enabled) {
       return Array.isArray(value)
         ? value.map(date => date.format(this.component.dateFormat))
         : []
     }
 
-    if (this.component.$props.timezone.enabled) {
-      return value instanceof FluentDate
-        ? value.format(this.component.dateFormat, this.component.$props.timezone.server)
-        : null
+    return value instanceof FluentDate
+      ? this.formatDate(value)
+      : null
+  }
+
+  private parseRange (value: any): FluentDate[]|null {
+    const range = typeof value === 'string' ? jsonParse(value) : value
+
+    return range?.start && range?.end
+      ? [this.parseDate(range.start), this.parseDate(range.end)]
+      : null
+  }
+
+  private parseDate (value: string): FluentDate {
+    const { dateFormat, localTimezone, $props } = this.component
+
+    if (this.component.isDateOnly && this.isInstant(value)) {
+      value = new FluentDate(new Date(value), $props.timezone.server).format(dateFormat)
     }
 
-    return value instanceof FluentDate
-      ? value.format(this.component.dateFormat)
-      : null
+    return this.component.convertsTimezone
+      ? new FluentDate(value, $props.timezone.server, dateFormat).setTimezone(localTimezone)
+      : new FluentDate(value, localTimezone, dateFormat)
+  }
+
+  private formatDate (date: FluentDate): string {
+    return this.component.convertsTimezone
+      ? date.format(this.component.dateFormat, this.component.$props.timezone.server)
+      : date.format(this.component.dateFormat)
+  }
+
+  private isInstant (value: string): boolean {
+    return /\d:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$/.test(value)
   }
 }
