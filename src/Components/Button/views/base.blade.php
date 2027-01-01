@@ -12,6 +12,7 @@
         <x-dynamic-component
             :component="WireUi::component('icon')"
             :name="$icon"
+            :attributes="new \Illuminate\View\ComponentAttributeBag(array_filter(['variant' => $iconVariant]))"
             @class([$iconSizeClasses, 'shrink-0'])
         />
     @elseif (isset($prepend))
@@ -25,6 +26,7 @@
     @if ($rightIcon)
         @php($spinnerRemove = $spinnerRemove->merge([
             'name' => $rightIcon,
+            ...array_filter(['variant' => $iconVariant]),
             'class' => "{$iconSizeClasses} shrink-0",
         ]))
         <x-dynamic-component

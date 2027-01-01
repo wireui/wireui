@@ -57,3 +57,22 @@ test('it should hide close in modal card', function () {
 
     expect('<x-modal-card title="Title" hide-close />')->render()->not->toContain('button');
 });
+
+test('it should be fullscreen only below the breakpoint', function (string $breakpoint) {
+    expect("<x-modal-card fullscreen=\"{$breakpoint}\" />")
+        ->render()
+        ->toContain("p-4 max-{$breakpoint}:p-0! max-{$breakpoint}:!p-0")
+        ->toContain("max-{$breakpoint}:max-w-none! max-{$breakpoint}:!max-w-none")
+        ->toContain("max-{$breakpoint}:min-h-screen");
+})->with(['sm', 'md', 'lg', 'xl']);
+
+test('it should keep the spacing above the fullscreen breakpoint', function () {
+    expect('<x-modal-card fullscreen="sm" spacing="p-8" />')->render()->toContain('p-8 max-sm:p-0!');
+});
+
+test('it should be always fullscreen without a breakpoint', function () {
+    expect('<x-modal-card fullscreen />')
+        ->render()
+        ->toContain('min-h-screen')
+        ->not->toContain('max-sm:');
+});

@@ -28,6 +28,7 @@ class Base extends WireUiComponent
         'full' => false,
         'icon' => null,
         'label' => null,
+        'icon-variant' => null,
         'right-icon' => null,
         'wire-load-enabled' => false,
         'use-validation-colors' => false,

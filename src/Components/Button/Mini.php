@@ -27,6 +27,7 @@ class Mini extends WireUiComponent
     protected array $props = [
         'icon' => null,
         'label' => null,
+        'icon-variant' => null,
         'wire-load-enabled' => false,
         'use-validation-colors' => false,
     ];

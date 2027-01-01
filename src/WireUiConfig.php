@@ -218,8 +218,10 @@ class WireUiConfig
     {
         return self::mix([
             'default' => [
+                'timeout' => 8500,
                 'z-index' => 'z-70',
                 'position' => Packs\Position::TOP_END,
+                'mobile-position' => Packs\Position::BOTTOM,
             ],
             'packs' => [
                 'positions' => Notifications\WireUi\Position::class,

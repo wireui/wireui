@@ -46,6 +46,13 @@ class IndexTest extends BrowserTestCase
                 );
             }
 
+            public function redirectWithNotification()
+            {
+                $this->notification()->session()->success('Saved before the redirect');
+
+                return $this->redirect(request()->header('Referer'));
+            }
+
             public function showConfirmActionWithSingleCallback(): void
             {
                 $this->notification()->confirm([
@@ -351,5 +358,16 @@ class IndexTest extends BrowserTestCase
             ->waitTo(function (Browser $browser) {
                 return $browser->assertFragmentIs('redirected');
             });
+    }
+
+    public function test_it_should_show_the_notification_after_a_redirect(): void
+    {
+        $this->browser()
+            ->tap(fn (Browser $browser) => $browser->script('window.isFirstPage = true; window.Livewire.first().redirectWithNotification()'))
+            ->waitForText('Saved before the redirect')
+            ->assertScript('window.isFirstPage === undefined')
+            ->refresh()
+            ->pause(500)
+            ->assertDontSee('Saved before the redirect');
     }
 }

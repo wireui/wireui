@@ -3,6 +3,8 @@
 namespace WireUi\Components\Button\tests\Unit;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Blade;
+use Tests\Unit\StrictIcon;
 use WireUi\Components\Button\Base;
 use WireUi\Components\Button\WireUi\IconSize;
 use WireUi\Components\Button\WireUi\Size\Base as SizeBase;
@@ -26,6 +28,7 @@ test('it should have array properties', function () {
         'full' => false,
         'icon' => null,
         'label' => null,
+        'icon-variant' => null,
         'right-icon' => null,
         'wire-load-enabled' => false,
         'use-validation-colors' => false,
@@ -180,4 +183,28 @@ test('it should set random rounded in component', function () {
     expect($this->component->roundedClasses)->toBe($class);
 
     expect('<x-button :$rounded />')->render(compact('rounded'))->toContain($class);
+});
+
+test('it should set the variant of the icon', function () {
+    $solid = render('<x-icon name="user" variant="solid" />');
+    $outline = render('<x-icon name="user" />');
+
+    $path = fn (string $html): string => str($html)->betweenFirst(' d="', '"')->toString();
+
+    expect('<x-button icon="user" icon-variant="solid" />')->render()->toContain($path($solid));
+    expect('<x-button icon="user" />')->render()->toContain($path($outline));
+});
+
+test('it should set the variant of the right icon', function () {
+    $solid = str(render('<x-icon name="user" variant="solid" />'))->betweenFirst(' d="', '"')->toString();
+
+    expect('<x-button right-icon="user" icon-variant="solid" />')->render()->toContain($solid);
+});
+
+test('it should not send an empty variant to a custom icon', function () {
+    Blade::component(StrictIcon::class, 'icon');
+
+    expect('<x-button icon="user" />')->render()->toContain('user regular');
+    expect('<x-button right-icon="check" />')->render()->toContain('check regular');
+    expect('<x-button icon="user" icon-variant="fill" />')->render()->toContain('user fill');
 });
