@@ -23,6 +23,7 @@ test('it should have array properties', function () {
         'max' => null,
         'min' => null,
         'label' => null,
+        'range' => false,
         'interval' => 1,
         'max-time' => 24,
         'min-time' => 0,
@@ -153,3 +154,21 @@ test('it should pass the interval to the time selector', function (string $attri
     'default' => ['', '1'],
     'custom' => ['interval="15"', '15'],
 ]);
+
+test('it should pick a range of dates without time', function () {
+    $html = html_entity_decode(render('<x-datetime-picker range multiple />'));
+
+    preg_match("/calendar:JSON\.parse\(atob\('([^']+)'\)\)/", $html, $calendar);
+    preg_match("/timePicker:JSON\.parse\(atob\('([^']+)'\)\)/", $html, $timePicker);
+
+    expect(json_decode(base64_decode($calendar[1]), true))
+        ->toMatchArray(['range' => true])
+        ->and(data_get(json_decode(base64_decode($calendar[1]), true), 'multiple.enabled'))->toBeFalse()
+        ->and(data_get(json_decode(base64_decode($timePicker[1]), true), 'enabled'))->toBeFalse();
+});
+
+test('it should start with the range of the value', function () {
+    expect('<x-datetime-picker range name="period" :value="[\'start\' => \'2025-09-05\', \'end\' => \'2025-09-10\']" />')
+        ->render()
+        ->toContain('value="{&quot;start&quot;:&quot;2025-09-05&quot;,&quot;end&quot;:&quot;2025-09-10&quot;}"');
+});

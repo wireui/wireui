@@ -22,8 +22,9 @@
             'min'           => $min?->format('Y-m-d\TH:i'),
             'max'           => $max?->format('Y-m-d\TH:i'),
             'allowedDates'  => $allowedDates,
+            'range'         => (bool) $range,
             'multiple'      => [
-                'enabled' => $multiple,
+                'enabled' => $multiple && !$range,
                 'max'     => $multipleMax,
             ],
             'disabled'      => [
@@ -35,7 +36,7 @@
             ],
         ],
         'timePicker' => [
-            'enabled'  => $withoutTime === false && $multiple === false,
+            'enabled'  => !$withoutTime && !$multiple && !$range,
             'interval' => $interval,
             'is12H'    => $timeFormat == '12',
             'min'      => $minTime,
@@ -71,7 +72,7 @@
         'except' => ['prepend', 'append'],
     ])
 
-    @if ($multiple)
+    @if ($multiple && !$range)
         <div
             class="flex items-center w-full gap-1 overflow-x-auto cursor-pointer hide-scrollbar overscroll-x-contain"
             x-show="selectedDates.length > 0"
@@ -106,7 +107,7 @@
         ])"
         class="cursor-pointer"
         x-bind:value="display"
-        x-show="selectedDates.length === 0"
+        x-show="{{ $range ? 'true' : 'selectedDates.length === 0' }}"
     />
 
     @if (!$readonly && !$disabled)
@@ -326,6 +327,8 @@
                                     'hover:bg-primary-400': day.isSelected,
                                     'focus:bg-primary-400': day.isSelected,
                                     'focus:ring-2 focus:ring-primary-600 focus:ring-inset': day.isSelected && !day.isDisabled,
+
+                                    'bg-primary-100 dark:bg-primary-900/50': day.isInRange && !day.isSelected,
 
                                     'text-secondary-400': !day.isSelectedMonth,
 

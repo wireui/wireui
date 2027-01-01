@@ -11,6 +11,8 @@ export default class SupportsLivewire {
 
   private fromLivewireCallback: CallableFunction|null = null
 
+  private isReceiving = false
+
   constructor (
     private entangleable: Entangleable<any>,
     private wireModel: WireModel,
@@ -41,7 +43,7 @@ export default class SupportsLivewire {
         value = this.fromLivewireCallback(value)
       }
 
-      this.entangleable.set(value)
+      this.receive(value)
     })
 
     this.entangleable.onClear(() => {
@@ -55,7 +57,7 @@ export default class SupportsLivewire {
     const hasModifiers = modifiers.blur || modifiers.debounce.exists || modifiers.throttle.exists
 
     if (!hasModifiers) {
-      this.entangleable.watch((value: any) => {
+      this.watchComponent((value: any) => {
         this.set(value, this.wireModel.modifiers.live)
       })
     }
@@ -65,18 +67,34 @@ export default class SupportsLivewire {
     }
 
     if (modifiers.debounce.exists) {
-      this.entangleable.watch(debounce(
+      this.watchComponent(debounce(
         (value: any) => this.set(value, IN_LIVE),
         modifiers.debounce.delay
       ))
     }
 
     if (modifiers.throttle.exists) {
-      this.entangleable.watch(throttle(
+      this.watchComponent(throttle(
         (value: any) => this.set(value, IN_LIVE),
         modifiers.throttle.delay
       ))
     }
+  }
+
+  private receive (value: any): void {
+    this.isReceiving = true
+
+    try {
+      this.entangleable.set(value)
+    } finally {
+      this.isReceiving = false
+    }
+  }
+
+  private watchComponent (callback: CallableFunction): void {
+    this.entangleable.watch((value: any) => {
+      if (!this.isReceiving) callback(value)
+    })
   }
 
   set (value: any, isLive: boolean): this {
@@ -84,7 +102,7 @@ export default class SupportsLivewire {
       value = this.toLivewireCallback(value)
     }
 
-    if (this.livewire.get(this.wireModel.name) === value) return this
+    if (JSON.stringify(this.livewire.get(this.wireModel.name)) === JSON.stringify(value)) return this
 
     this.livewire.$set(this.wireModel.name, value, isLive)
 
