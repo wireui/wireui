@@ -9,6 +9,7 @@ import Password from './inputs/password'
 import modal from './modal'
 import notifications from './notifications'
 import Select from './select'
+import Tags from './Tags'
 import TimePicker from './TimePicker'
 import TimeSelector from './TimeSelector'
 import Tooltip from './Tooltip'
@@ -26,6 +27,7 @@ document.addEventListener('alpine:init', () => {
   window.Alpine.data('wireui_inputs_password', () => new Password())
   window.Alpine.data('wireui_inputs_maskable', () => new Maskable())
   window.Alpine.data('wireui_select', () => new Select())
+  window.Alpine.data('wireui_tags', () => new Tags())
   window.Alpine.data('wireui_time_selector', () => new TimeSelector())
   window.Alpine.data('wireui_time_picker', () => new TimePicker())
   window.Alpine.data('wireui_tooltip', () => new Tooltip())

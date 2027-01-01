@@ -97,6 +97,8 @@ return [
 
     'select' => Config::wrapper(),
 
+    'tags' => Config::wrapper(),
+
     'textarea' => Config::wrapper(),
 
     'time-picker' => Config::timePicker(),
