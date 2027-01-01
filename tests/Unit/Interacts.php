@@ -108,4 +108,11 @@ trait Interacts
 
         return collect($tags[0])->first(fn (string $tag): bool => ! str_contains($tag, 'type="hidden"'));
     }
+
+    public function requiredMark(string $html): ?string
+    {
+        preg_match('/<span[^>]*name="form\.wrapper\.required"[^>]*>(.*?)<\/span>/s', $html, $mark);
+
+        return isset($mark[1]) ? trim($mark[1]) : null;
+    }
 }

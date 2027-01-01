@@ -21,6 +21,7 @@ class Switcher extends WireUiComponent
         'shadowless' => false,
         'description' => null,
         'invalidated' => null,
+        'required-mark' => null,
         'with-validation-colors' => true,
     ];
 

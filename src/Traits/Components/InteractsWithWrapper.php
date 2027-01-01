@@ -59,6 +59,8 @@ trait InteractsWithWrapper
         $data['wrapper'] = $wrapper
             ->whereDoesntStartWith($this->except())
             ->filter(fn ($value) => ! is_array($value));
+
+        $this->smartAttributes('required-mark');
     }
 
     #[Finish(10)]
