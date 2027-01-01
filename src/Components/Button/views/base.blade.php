@@ -3,7 +3,7 @@
     'focus:ring-offset-background-white dark:focus:ring-offset-background-dark',
     'transition-all ease-in-out duration-200 focus:ring-2',
     'disabled:opacity-80 disabled:cursor-not-allowed',
-    Arr::toRecursiveCssClasses($colorClasses),
+    \Illuminate\Support\Arr::toRecursiveCssClasses($colorClasses),
     'w-full' => $full,
     $roundedClasses,
     $sizeClasses,
