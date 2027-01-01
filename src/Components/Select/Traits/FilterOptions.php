@@ -4,6 +4,8 @@ namespace WireUi\Components\Select\Traits;
 
 trait FilterOptions
 {
+    use PublicFields;
+
     public function toArray(): array
     {
         $option = collect([
@@ -12,7 +14,7 @@ trait FilterOptions
             'disabled' => $this->disabled,
             'description' => $this->description,
             'readonly' => $this->readonly || $this->disabled,
-        ])->merge((array) $this->option);
+        ])->merge($this->publicFields($this->option));
 
         return $option->filter(function ($value, $index) {
             if (in_array($index, ['label', 'value'])) {

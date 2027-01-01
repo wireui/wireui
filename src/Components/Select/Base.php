@@ -5,6 +5,7 @@ namespace WireUi\Components\Select;
 use Illuminate\Contracts\View\View;
 use WireUi\Attributes\Process;
 use WireUi\Components\Select\Traits\CheckOptions;
+use WireUi\Components\Select\Traits\PublicFields;
 use WireUi\Traits\Components\InteractsWithWrapper;
 use WireUi\View\WireUiComponent;
 
@@ -12,6 +13,7 @@ class Base extends WireUiComponent
 {
     use CheckOptions;
     use InteractsWithWrapper;
+    use PublicFields;
 
     protected array $props = [
         'label' => null,
@@ -82,7 +84,7 @@ class Base extends WireUiComponent
                 ];
 
                 if ($this->optionValue) {
-                    $option = array_merge((array) $rawOption, $option);
+                    $option = array_merge($this->publicFields($rawOption), $option);
                 }
 
                 if ($this->optionValue && $this->optionValue !== 'value') {
