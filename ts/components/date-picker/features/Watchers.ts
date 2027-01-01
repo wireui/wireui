@@ -6,7 +6,14 @@ import { isNotEmpty } from '@/utils/helpers'
 export default class Watchers extends Feature {
   init (): void {
     this.component.$watch('time', (time: string|null) => {
-      this.component.selected?.setTime(time ?? '00:00:00')
+      const selected = this.component.selected
+
+      if (selected?.getTime() === time) return
+
+      if (selected) {
+        selected.setTime(time ?? '00:00:00')
+        this.component.keepTimeWithinLimits(selected)
+      }
 
       this.component.entangleable.runSetCallbacks()
     })
@@ -75,7 +82,11 @@ export default class Watchers extends Feature {
         : []
     }
 
-    if (this.component.$props.timezone.enabled) {
+    if (this.component.isDateOnly && typeof value === 'string' && this.isInstant(value)) {
+      value = new FluentDate(new Date(value), this.component.$props.timezone.server).format(this.component.dateFormat)
+    }
+
+    if (this.component.convertsTimezone) {
       if (isNotEmpty(value) && typeof value === 'string') {
         return new FluentDate(value, this.component.$props.timezone.server, this.component.dateFormat)
           .setTimezone(this.component.localTimezone)
@@ -96,7 +107,7 @@ export default class Watchers extends Feature {
         : []
     }
 
-    if (this.component.$props.timezone.enabled) {
+    if (this.component.convertsTimezone) {
       return value instanceof FluentDate
         ? value.format(this.component.dateFormat, this.component.$props.timezone.server)
         : null
@@ -105,5 +116,9 @@ export default class Watchers extends Feature {
     return value instanceof FluentDate
       ? value.format(this.component.dateFormat)
       : null
+  }
+
+  private isInstant (value: string): boolean {
+    return /\d:\d{2}.*(?:Z|[+-]\d{2}:?\d{2})$/.test(value)
   }
 }

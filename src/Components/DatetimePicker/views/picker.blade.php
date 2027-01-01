@@ -361,6 +361,7 @@
                         :component="WireUi::component('time-selector')"
                         class="!mt-0 mt-0!"
                         x-model="time"
+                        :interval="$interval"
                         :military-time="$timeFormat == '24'"
                         :without-seconds="$withoutTimeSeconds"
                         borderless

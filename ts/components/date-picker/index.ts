@@ -109,6 +109,12 @@ export default class DatetimePicker extends AlpineComponent {
       : 'YYYY-MM-DD'
   }
 
+  get isDateOnly (): boolean {
+    const formatWithoutLiterals = this.dateFormat.replace(/\[[^\]]*]/g, '')
+
+    return !/[HhKkXx]|LT|L{3,4}|l{3,4}/.test(formatWithoutLiterals)
+  }
+
   get selectedDates (): FluentDate[] {
     if (this.$props.calendar.multiple.enabled) {
       const dates = this.entangleable.get() ?? []
@@ -277,6 +283,8 @@ export default class DatetimePicker extends AlpineComponent {
 
         date.setTime(this.time)
       }
+
+      this.keepTimeWithinLimits(date)
     }
 
     this.entangleable.set(date, { triggerBlur: true })
@@ -295,7 +303,7 @@ export default class DatetimePicker extends AlpineComponent {
   }
 
   private toggleSelectedDay (day: Day) {
-    const dates = this.entangleable.get() as FluentDate[]
+    const dates = [...this.selectedDates]
     const date = new FluentDate(day.date)
     const index = dates.findIndex(selected => selected.isSame(date, 'date'))
     const shouldSelect = index === -1 && !this.isMaxMultipleReached
@@ -312,6 +320,33 @@ export default class DatetimePicker extends AlpineComponent {
     this.entangleable.set(dates, { force: true, triggerBlur: true })
 
     this.$events.dispatch('selected::day', day)
+  }
+
+  get convertsTimezone (): boolean {
+    return this.$props.timezone.enabled && !this.isDateOnly
+  }
+
+  keepTimeWithinLimits (date: FluentDate): void {
+    const min = this.parseTimeLimit(this.$props.calendar.min)
+    const max = this.parseTimeLimit(this.$props.calendar.max)
+
+    if (min && date.isSame(min, 'day') && date.isBefore(min)) {
+      date.setTime(min.getTime())
+    }
+
+    if (max && date.isSame(max, 'day') && date.isAfter(max)) {
+      date.setTime(max.getTime())
+    }
+  }
+
+  private parseTimeLimit (limit: string|null): FluentDate|null {
+    const isWholeDay = limit?.endsWith('T00:00')
+
+    if (!limit || isWholeDay) return null
+
+    return this.convertsTimezone
+      ? new FluentDate(limit, this.$props.timezone.server).setTimezone(this.localTimezone)
+      : new FluentDate(limit, this.localTimezone)
   }
 
   removeSelectedDate (index: number) {
