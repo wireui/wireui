@@ -31,16 +31,23 @@ trait InteractsWithWrapper
             'step',
             'type',
             'value',
+            'wire:',
             'x-on:',
             'x-ref',
+            'accept',
+            'x-mask',
             'x-model',
+            'checked',
             'disabled',
+            'multiple',
             'readonly',
             'required',
-            'wire:model',
+            'autofocus',
             'placeholder',
             'autocomplete',
-            'checked',
+            'x-bind:disabled',
+            'x-bind:readonly',
+            'x-bind:required',
         ];
     }
 
@@ -64,6 +71,7 @@ trait InteractsWithWrapper
         $data['input'] = $input
             ->whereStartsWith($this->include())
             ->whereDoesntStartWith($this->exclude())
+            ->except('wire:key')
             ->filter(fn ($value) => ! is_array($value));
     }
 }
