@@ -2,6 +2,7 @@
 
 namespace WireUi\Support;
 
+use Illuminate\Support\Str;
 use Illuminate\View\ComponentAttributeBag;
 use Livewire\Mechanisms\FrontendAssets\FrontendAssets;
 
@@ -42,14 +43,20 @@ class BladeDirectives
 
     public function hooksScript(): string
     {
-        $scripts = <<<'JS'
+        $basePath = json_encode(Str::before(
+            (string) parse_url(route('wireui.assets.scripts'), PHP_URL_PATH),
+            '/wireui/assets/scripts',
+        ));
+
+        $scripts = <<<JS
             window.Wireui = {
                 cache: {},
+                basePath: {$basePath},
                 hook(hook, callback) {
-                    window.addEventListener(`wireui:${hook}`, () => callback())
+                    window.addEventListener(`wireui:\${hook}`, () => callback())
                 },
                 dispatchHook(hook) {
-                    window.dispatchEvent(new Event(`wireui:${hook}`))
+                    window.dispatchEvent(new Event(`wireui:\${hook}`))
                 }
             }
         JS;

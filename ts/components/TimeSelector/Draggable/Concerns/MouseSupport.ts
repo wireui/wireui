@@ -49,6 +49,16 @@ export class MouseSupport {
       clientY: event.clientY,
       initial: 0
     })
+
+    if (!this.draggable.container.contains(event.target as Node)) this.ignoreNextClick()
+  }
+
+  // WHY: the browser sends a click to the page when a drag ends outside, and the popover closes on it
+  private ignoreNextClick (): void {
+    const ignore = (event: MouseEvent) => event.stopPropagation()
+
+    window.addEventListener('click', ignore, { capture: true, once: true })
+    setTimeout(() => window.removeEventListener('click', ignore, { capture: true }))
   }
 
   private makeRelativePosition (event: MouseEvent) {

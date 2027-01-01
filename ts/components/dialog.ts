@@ -4,6 +4,7 @@ import { Dialog, DialogOptions } from '../dialog'
 import { timer } from '../notifications/timer'
 import { Icon } from '../dialog/icons'
 import { Action, ButtonOptions } from '../dialog/actions'
+import { route } from '../utils/route'
 
 export interface InitOptions {
   id: string
@@ -148,7 +149,7 @@ export default (options: InitOptions): DialogComponent => ({
       classes.push('sm:w-6', 'sm:h-6')
     }
 
-    fetch(`/wireui/icons/${icon.style ?? 'outline'}/${icon.name}`, {
+    fetch(route(`icons/${icon.style ?? 'outline'}/${icon.name}`), {
       headers: {
         'Accept': 'application/json'
       }
@@ -165,7 +166,7 @@ export default (options: InitOptions): DialogComponent => ({
 
     params.delete('execute')
 
-    fetch(`/wireui/button?${params}`, {
+    fetch(route(`button?${params}`), {
       headers: {
         'Accept': 'application/json'
       }

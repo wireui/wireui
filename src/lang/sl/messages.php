@@ -17,7 +17,7 @@ return [
         'cancel' => 'Prekliči',
     ],
     'errors' => [
-        'title' => 'Pri vaši oddaji je prišlo do napake|Pri vaši oddaji je prišlo do {errors} napak',
+        'title' => '{1} Pri vaši oddaji je prišlo do napake|[2,*] Pri vaši oddaji je prišlo do {errors} napak',
     ],
     'labels' => [
         'remove' => 'Odstrani',

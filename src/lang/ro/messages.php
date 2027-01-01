@@ -17,7 +17,7 @@ return [
         'cancel' => 'Anulează',
     ],
     'errors' => [
-        'title' => 'A apărut o eroare la trimitere|Au apărut {errors} erori la trimitere',
+        'title' => '{1} A apărut o eroare la trimitere|[2,*] Au apărut {errors} erori la trimitere',
     ],
     'labels' => [
         'remove' => 'Elimină',
