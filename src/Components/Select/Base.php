@@ -32,6 +32,7 @@ class Base extends WireUiComponent
         'hide-empty-message' => false,
         'option-description' => null,
         'without-items-count' => true,
+        'search-placeholder' => null,
         'min-items-for-search' => 11,
     ];
 
