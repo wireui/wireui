@@ -108,6 +108,12 @@ class BrowserTestCase extends TestCase
 
             $config->set('app.key', 'base64:Hupx3yAySikrM2/edkZQNQHslgDWYfiBfCuSThJ5SK8=');
 
+            // WHY: Livewire fakes this disk in tests, and wipes it on every request when it is not defined
+            $config->set('filesystems.disks.tmp-for-tests', [
+                'driver' => 'local',
+                'root' => storage_path('framework/testing/disks/tmp-for-tests'),
+            ]);
+
             $config->set('database.default', 'testbench');
 
             $config->set('database.connections.testbench', [
