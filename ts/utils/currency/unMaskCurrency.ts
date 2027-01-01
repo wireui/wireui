@@ -11,6 +11,8 @@ export const unMaskCurrency: UnMaskCurrency = (value, config): number | null => 
     value.replaceAll(config.thousands, '').replace(config.decimal, '.')
   )
 
+  if (Number.isNaN(currency)) return null
+
   const isNegative = value.startsWith('-')
 
   return isNegative ? -Math.abs(currency) : Math.abs(currency)

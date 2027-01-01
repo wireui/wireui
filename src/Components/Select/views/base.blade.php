@@ -55,7 +55,7 @@
 
     @if ($label)
         <x-slot:label class="cursor-pointer select-none" x-on:click="toggle">
-            {{ $label }}
+            {{ WireUi::text($label) }}
         </x-slot:label>
     @endif
 
@@ -221,7 +221,7 @@
                         x-show="displayOptions.length === 0"
                         x-on:click="search ? resetSearch() : positionable.close()"
                     >
-                        {{ $emptyMessage ?? trans('wireui::messages.empty_options') }}
+                        {{ WireUi::text($emptyMessage ?? trans('wireui::messages.empty_options')) }}
                     </div>
                 @endunless
 

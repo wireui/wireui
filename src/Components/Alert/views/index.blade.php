@@ -31,7 +31,7 @@
                     'font-normal' => $slot->isEmpty(),
                     'text-sm whitespace-normal',
                 ]) }}>
-                    {{ $title }}
+                    {{ WireUi::text($title) }}
                 </div>
             </div>
 

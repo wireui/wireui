@@ -22,7 +22,7 @@
                 :attributes="WireUi::extractAttributes($leftLabel)"
                 :for="$id"
             >
-                {{ $leftLabel }}
+                {{ WireUi::text($leftLabel) }}
             </x-dynamic-component>
         @endif
 
@@ -34,7 +34,7 @@
                 :attributes="WireUi::extractAttributes($label)"
                 :for="$id"
             >
-                {{ $label }}
+                {{ WireUi::text($label) }}
             </x-dynamic-component>
         @endif
     </div>
@@ -46,7 +46,7 @@
             class="mt-2"
             name="form.wrapper.description"
         >
-            {{ $description }}
+            {{ WireUi::text($description) }}
         </x-dynamic-component>
     @elseif (!$errorless && $invalidated)
         <x-dynamic-component

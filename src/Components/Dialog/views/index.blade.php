@@ -77,20 +77,20 @@
                 <div class="flex items-center self-start justify-center mx-auto shrink-0"
                     :class="{ 'sm:items-start sm:mx-0': style === 'inline' }"
                     x-show="dialog && dialog.icon">
-                    <div x-ref="iconContainer"></div>
+                    <div x-ref="iconContainer" wire:ignore></div>
                 </div>
 
                 <div class="w-full pb-6" :class="{ 'sm:mt-5': style === 'center' }">
                     <h3 class="text-lg font-medium leading-6 text-center text-secondary-900 dark:text-secondary-400"
                         :class="{ 'sm:text-left': style === 'inline' }"
-                        @unless($title) x-ref="title" @endunless>
-                        {{ $title }}
+                        @unless($title) x-ref="title" wire:ignore @endunless>
+                        {{ WireUi::text($title) }}
                     </h3>
 
                     <p class="mt-2 text-sm text-center text-secondary-500"
                         :class="{ 'sm:text-left': style === 'inline' }"
-                        @unless($description) x-ref="description" @endunless>
-                        {{ $description }}
+                        @unless($description) x-ref="description" wire:ignore @endunless>
+                        {{ WireUi::text($description) }}
                     </p>
 
                     {{ $slot }}
@@ -103,13 +103,13 @@
                     'sm:p-4 sm:bg-secondary-100 sm:dark:bg-secondary-800 sm:grid-cols-none sm:flex sm:justify-end': style === 'inline',
                 }"
                 x-show="dialog && (dialog.accept || dialog.reject)">
-                <div x-show="dialog && dialog.accept" class="sm:order-last" x-ref="accept"></div>
-                <div x-show="dialog && dialog.reject" x-ref="reject"></div>
+                <div x-show="dialog && dialog.accept" class="sm:order-last" x-ref="accept" wire:ignore></div>
+                <div x-show="dialog && dialog.reject" x-ref="reject" wire:ignore></div>
             </div>
 
             <div class="flex justify-center"
                 x-show="dialog && dialog.close && !dialog.accept && !dialog.accept"
-                x-ref="close">
+                x-ref="close" wire:ignore>
             </div>
         </div>
     </div>
