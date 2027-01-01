@@ -4,9 +4,12 @@ namespace WireUi\View\Components;
 
 use Exception;
 use Illuminate\Support\Collection;
+use WireUi\Traits\PublicFields;
 
 class Select extends NativeSelect
 {
+    use PublicFields;
+
     public function __construct(
         public bool $clearable = true,
         public bool $searchable = true,
@@ -98,7 +101,7 @@ class Select extends NativeSelect
                 ];
 
                 if ($this->optionValue) {
-                    $option = array_merge((array) $rawOption, $option);
+                    $option = array_merge($this->publicFields($rawOption), $option);
                 }
 
                 if ($this->optionValue && $this->optionValue !== 'value') {

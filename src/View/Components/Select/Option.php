@@ -3,9 +3,12 @@
 namespace WireUi\View\Components\Select;
 
 use Illuminate\View\Component;
+use WireUi\Traits\PublicFields;
 
 class Option extends Component
 {
+    use PublicFields;
+
     public function __construct(
         public bool $readonly = false,
         public bool $disabled = false,
@@ -23,7 +26,7 @@ class Option extends Component
 
     public function toArray(): array
     {
-        $option = array_merge((array) $this->option, [
+        $option = array_merge($this->publicFields($this->option), [
             'label'       => $this->label,
             'value'       => $this->value,
             'disabled'    => $this->disabled,
