@@ -13,13 +13,17 @@ return [
         'yesterday' => 'Juče',
         'clear' => 'Očisti',
         'close' => 'Zatvori',
-        'apply' => 'Primeni',
+        'apply' => 'Primijeni',
         'cancel' => 'Otkaži',
     ],
     'errors' => [
-        'title' => 'Došlo je do greške u unosu|Došlo je do {errors} grešaka u unosu',
+        'title' => 'Došlo je do {errors} greške u unosu|Došlo je do {errors} greške u unosu|Došlo je do {errors} grešaka u unosu',
     ],
     'labels' => [
         'remove' => 'Ukloni',
+    ],
+    'file' => [
+        'choose' => 'Izaberi datoteku ili je prevuci ovdje',
+        'choose_many' => 'Izaberi datoteke ili ih prevuci ovdje',
     ],
 ];
