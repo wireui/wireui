@@ -59,4 +59,16 @@ describe('Testing the notifications component', () => {
   it('should start empty without notifications in the session', () => {
     expect(mountNotifications({ notification: null, confirmation: null }).notifications).toEqual([])
   })
+
+  it.each([
+    ['', '/wireui/icons/outline/check'],
+    ['/shop', '/shop/wireui/icons/outline/check']
+  ])('should load the icon from the base path "%s"', (basePath, url) => {
+    window.fetch = jest.fn().mockReturnValue(new Promise(() => null))
+    window.Wireui = { ...WireuiMock, basePath }
+
+    notifications().fillNotificationIcon({ id: 1, icon: { name: 'check', color: '' } })
+
+    expect(window.fetch).toHaveBeenCalledWith(url)
+  })
 })

@@ -3,6 +3,7 @@
 namespace Tests\Unit\View;
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use WireUi\Facades\WireUi;
@@ -78,6 +79,16 @@ test('it should match rendered scripts link', function () {
 
     expect($scripts)->toContain("<script src=\"/wireui/assets/scripts?id={$version}\" defer ></script>");
 });
+
+test('it should tell the script the base path of the application', function (string $url, string $basePath) {
+    URL::forceRootUrl($url);
+
+    expect((new BladeDirectives)->hooksScript())->toContain("basePath: \"{$basePath}\"");
+})->with([
+    'domain' => ['https://example.com', ''],
+    'subfolder' => ['https://example.com/shop', '\\/shop'],
+    'nested subfolder' => ['https://example.com/shop/public', '\\/shop\\/public'],
+]);
 
 test('it should not version a missing asset', function () {
     $route = '/wireui/assets/missing';
