@@ -17,7 +17,7 @@
                 @if ($icon && !$iconless)
                     <x-dynamic-component
                         :component="WireUi::component('icon')"
-                        :name="$icon"
+                        :name="WireUi::icon($icon)"
                         @class([
                             data_get($colorClasses, 'iconColor', ''),
                             'w-5 h-5 me-3 shrink-0',

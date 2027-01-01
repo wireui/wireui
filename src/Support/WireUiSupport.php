@@ -30,6 +30,11 @@ class WireUiSupport
         return (new static)->components()->resolve($name);
     }
 
+    public function icon(string $name): string
+    {
+        return config('wireui.icon.aliases')[$name] ?? $name;
+    }
+
     public function extractAttributes(mixed $property): ComponentAttributeBag
     {
         return $property instanceof ComponentSlot ? $property->attributes : new ComponentAttributeBag;

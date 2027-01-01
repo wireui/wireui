@@ -26,7 +26,7 @@
     @else
         <x-dynamic-component
             :component="WireUi::component('icon')"
-            :name="$icon ?? 'user'"
+            :name="WireUi::icon($icon ?? 'user')"
             solid
             @class([
                 data_get($iconSizeClasses, 'icon', 'w-7 h-7'),

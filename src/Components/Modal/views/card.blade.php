@@ -27,7 +27,7 @@
                 >
                     <x-dynamic-component
                         :component="WireUi::component('icon')"
-                        name="x-mark"
+                        :name="WireUi::icon('x-mark')"
                         class="w-5 h-5"
                     />
                 </button>

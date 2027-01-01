@@ -11,7 +11,7 @@
         @if ($icon)
             <x-dynamic-component
                 :component="WireUi::component('icon')"
-                :name="$icon"
+                :name="WireUi::icon($icon)"
                 :attributes="new \Illuminate\View\ComponentAttributeBag(array_filter(['variant' => $iconVariant]))"
                 @class([$iconSizeClasses, 'shrink-0'])
             />

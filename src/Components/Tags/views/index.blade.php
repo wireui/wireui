@@ -40,7 +40,7 @@
                         <x-dynamic-component
                             :component="WireUi::component('icon')"
                             class="w-3 h-3"
-                            name="x-mark"
+                            :name="WireUi::icon('x-mark')"
                         />
                     </button>
                 @endif

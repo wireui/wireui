@@ -7,7 +7,7 @@
     @if ($icon)
         <x-dynamic-component
             :component="WireUi::component('icon')"
-            :name="$icon"
+            :name="WireUi::icon($icon)"
             @class([$iconSizeClasses, 'shrink-0'])
         />
     @else
