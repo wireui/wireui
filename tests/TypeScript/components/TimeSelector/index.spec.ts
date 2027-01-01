@@ -70,4 +70,45 @@ describe('Testing the time selector component', () => {
 
     expect(current(selector.$refs.seconds)).toBe('7')
   })
+
+  describe('closing the card', () => {
+    const closeCard = jest.fn()
+
+    beforeEach(() => {
+      jest.useFakeTimers()
+      closeCard.mockClear()
+      document.addEventListener('click', closeCard)
+    })
+
+    afterEach(() => {
+      jest.useRealTimers()
+      document.removeEventListener('click', closeCard)
+    })
+
+    const release = (target: HTMLElement) => {
+      target.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+      target.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    }
+
+    it('should not reach the page when a drag ends outside the wheel', () => {
+      const { selector } = mountSelector(1, '10:07:00')
+
+      selector.$refs.hours.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+      release(document.body)
+
+      expect(closeCard).not.toHaveBeenCalled()
+    })
+
+    it('should reach the page on the next click', () => {
+      const { selector } = mountSelector(1, '10:07:00')
+
+      selector.$refs.hours.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+      document.body.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+      jest.runAllTimers()
+
+      document.body.click()
+
+      expect(closeCard).toHaveBeenCalledTimes(1)
+    })
+  })
 })
