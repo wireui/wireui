@@ -31,7 +31,7 @@ class IndexTest extends BrowserTestCase
             ->assertInputValue('@tags', '')
             ->keys('@tags', 'third', '{enter}')
             ->waitForTextIn('@model', 'first|second|third')
-            ->assertAttribute('@tags', 'readonly', 'readonly')
+            ->assertAttribute('@tags', 'readonly', 'true')
             ->keys('@tags', '{backspace}')
             ->waitUntilMissingText('first|second|third')
             ->assertSeeIn('@model', 'first|second')
