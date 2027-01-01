@@ -13,6 +13,6 @@ return [
         'yesterday' => 'Dün',
     ],
     'errors' => [
-        'title' => 'Gönderiminizde bir hata oluştu|Gönderiminizde {errors} hata vardı',
+        'title' => '{1} Gönderiminizde bir hata oluştu|[2,*] Gönderiminizde {errors} hata vardı',
     ],
 ];
