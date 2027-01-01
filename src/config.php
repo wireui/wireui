@@ -69,6 +69,8 @@ return [
 
     'dropdown' => Config::dropdown(),
 
+    'file' => Config::wrapper(),
+
     'icon' => Config::icon(),
 
     'input' => Config::wrapper(),

@@ -2,6 +2,7 @@ import ColorPicker from './color-picker'
 import DatePicker from './date-picker'
 import dialog from './dialog'
 import Dropdown from './Dropdown'
+import FileUpload from './FileUpload'
 import Currency from './inputs/currency'
 import Maskable from './inputs/maskable'
 import NumberInput from './inputs/number'
@@ -22,6 +23,7 @@ document.addEventListener('alpine:init', () => {
   window.Alpine.data('wireui_color_picker', () => new ColorPicker())
   window.Alpine.data('wireui_date_picker', () => new DatePicker())
   window.Alpine.data('wireui_dropdown', () => new Dropdown())
+  window.Alpine.data('wireui_file_upload', () => new FileUpload())
   window.Alpine.data('wireui_inputs_currency', () => new Currency())
   window.Alpine.data('wireui_inputs_number', () => new NumberInput())
   window.Alpine.data('wireui_inputs_password', () => new Password())
